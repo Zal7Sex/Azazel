@@ -27,8 +27,8 @@
       --accent-light: #eff6ff;
       --success: #16a34a;
       --success-light: #f0fdf4;
-      --danger: #dc2626;
-      --danger-light: #fef2f2;
+      --danger: #7c3aed;
+      --danger-light: #f5f3ff;
       --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
       --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
       --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
@@ -173,7 +173,7 @@
     .device-card:hover {
       border-color: var(--danger);
       background: var(--danger-light);
-      box-shadow: 0 2px 8px rgba(220,38,38,0.08);
+      box-shadow: 0 2px 8px rgba(124,58,237,0.08);
     }
 
     .device-card.selected {
@@ -332,7 +332,7 @@
       color: #fff;
     }
 
-    .feature-row-icon.red { background: #dc2626; }
+    .feature-row-icon.red { background: #7c3aed; }
     .feature-row-icon.blue { background: #2563eb; }
     .feature-row-icon.green { background: #16a34a; }
     .feature-row-icon.amber { background: #d97706; }
@@ -662,15 +662,15 @@
       </svg>
     </div>
     <div class="notif-title" id="notifTitle">Berhasil</div>
-    <div class="notif-message" id="notifMessage">Aksi berhasil dikirim ke device.</div>
+    <div class="notif-message" id="notifMessage">Aksi Berhasil Dikirim Ke Device.</div>
     <button class="notif-btn" id="notifBtn" onclick="closeNotif()">Oke</button>
   </div>
 </div>
 
 <div class="input-overlay" id="lockOverlay">
   <div class="input-sheet">
-    <div class="input-sheet-title">🔒 Lock Device</div>
-    <div class="input-sheet-desc">Masukkan pesan lock dan PIN 4 angka untuk mengunci device.</div>
+    <div class="input-sheet-title">LOCK DEVICE</div>
+    <div class="input-sheet-desc">Masukkan Pesan Lock Dan PIN 4 Angka Untuk Mengunci Device.</div>
     <input class="input-field" id="lockTextInput" placeholder="Pesan yang tampil di layar..." />
     <input class="input-field" id="lockPinInput" placeholder="PIN 4 angka (contoh: 1234)" maxlength="4" inputmode="numeric" />
     <div class="input-sheet-actions">
@@ -682,8 +682,8 @@
 
 <div class="input-overlay" id="teksLayarOverlay">
   <div class="input-sheet">
-    <div class="input-sheet-title">📝 Teks Layar</div>
-    <div class="input-sheet-desc">Masukkan teks yang akan ditampilkan di layar device.</div>
+    <div class="input-sheet-title">TEKS LAYAR</div>
+    <div class="input-sheet-desc">Masukkan Teks Yang Akan Ditampilkan Di Layar Device.</div>
     <textarea class="textarea-field" id="teksLayarInput" placeholder="Teks yang ingin ditampilkan..."></textarea>
     <div class="input-sheet-actions">
       <button class="btn btn-ghost" onclick="closeInputSheet('teksLayarOverlay')">Batal</button>
@@ -694,8 +694,8 @@
 
 <div class="input-overlay" id="lockHtmlOverlay">
   <div class="input-sheet">
-    <div class="input-sheet-title">🖥️ Lock HTML</div>
-    <div class="input-sheet-desc">Masukkan kode HTML yang akan ditampilkan sebagai lock screen.</div>
+    <div class="input-sheet-title">LOCK HTML</div>
+    <div class="input-sheet-desc">Masukkan Kode HTML Yang Akan Ditampilkan Sebagai Lock Screen.</div>
     <textarea class="textarea-field" id="lockHtmlInput" placeholder="&lt;html&gt;...kode HTML...&lt;/html&gt;" style="min-height:140px;font-family:monospace;font-size:12px;"></textarea>
     <div class="input-sheet-actions">
       <button class="btn btn-ghost" onclick="closeInputSheet('lockHtmlOverlay')">Batal</button>
@@ -789,7 +789,7 @@
         </div>
         <div class="page-header-text">
           <div class="page-header-title">Remote Access Trojan</div>
-          <div class="page-header-sub">Kelola Dan Kontrol Device Terdaftar</div>
+          <div class="page-header-sub">Kelola Dan Kontrol Device Android</div>
         </div>
       </div>
       <div class="card">
@@ -836,7 +836,7 @@
         <div class="device-status-dot ${d.status}"></div>
         <div class="device-card-info">
           <div class="device-card-name">${escHtml(d.name)}</div>
-          <div class="device-card-meta">${escHtml(d.model || 'Unknown Model')} · ${d.status === 'online' ? '🟢 Online' : '⚫ Offline'}</div>
+          <div class="device-card-meta">${escHtml(d.model || 'Unknown Model')} · ${d.status === 'online' ? 'Online' : 'Offline'}</div>
         </div>
         <div class="device-card-arrow">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
@@ -904,7 +904,7 @@
         </div>
         <div class="page-header-text">
           <div class="page-header-title">Remote Access Trojan</div>
-          <div class="page-header-sub">Kelola Dan Kontrol Device Terdaftar</div>
+          <div class="page-header-sub">Kelola Dan Kontrol Device Android</div>
         </div>
       </div>
 
@@ -1051,15 +1051,7 @@
           <div class="feature-row-title">Putar Video</div>
         </div>
 
-      </div>
-
-      <div style="margin-top:14px;">
-        <button class="delete-device-btn" style="width:100%;" onclick="deleteDevice('${device.id}')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-          Hapus Device
-        </button>
-      </div>
-    `
+      </div>`
   }
 
   function goBackToList() {
