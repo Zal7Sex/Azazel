@@ -2070,6 +2070,93 @@
     .spf-dl-btn:hover { opacity: 0.88; transform: translateY(-1px); }
     .spf-dl-btn.ready { background: #1db954; color: #ffffff; }
 
+    .page-header {
+      width: 100%;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.78) 0%,
+        rgba(215,218,228,0.65) 20%,
+        rgba(240,242,248,0.82) 40%,
+        rgba(200,205,218,0.60) 60%,
+        rgba(255,255,255,0.84) 80%,
+        rgba(220,224,235,0.68) 100%
+      );
+      backdrop-filter: blur(32px) saturate(2.0) brightness(1.08);
+      -webkit-backdrop-filter: blur(32px) saturate(2.0) brightness(1.08);
+      border-top: 1.5px solid rgba(255,255,255,0.95);
+      border-left: 1.5px solid rgba(255,255,255,0.80);
+      border-right: 1.5px solid rgba(170,175,192,0.38);
+      border-bottom: 1.5px solid rgba(150,155,172,0.32);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,0.98),
+        inset 1px 0 0 rgba(255,255,255,0.70),
+        inset 0 -1px 0 rgba(130,135,152,0.18),
+        0 6px 24px rgba(130,135,158,0.28),
+        0 2px 8px rgba(90,95,115,0.16),
+        0 1px 2px rgba(70,75,95,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      height: 60px;
+    }
+
+    .page-header-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 36px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 4px rgba(0,0,0,0.18));
+    }
+
+    .page-header-logout {
+      position: absolute;
+      left: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,228,0.75) 50%,
+        rgba(255,255,255,0.88) 100%
+      );
+      border-top: 1px solid rgba(255,255,255,1);
+      border-left: 1px solid rgba(255,255,255,0.80);
+      border-right: 1px solid rgba(160,165,185,0.35);
+      border-bottom: 1px solid rgba(140,145,165,0.30);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.75),
+        0 2px 8px rgba(110,115,135,0.22),
+        0 1px 3px rgba(70,75,95,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(60,65,85,0.75);
+      transition: color 0.15s, box-shadow 0.15s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .page-header-logout:hover {
+      color: var(--danger);
+      transform: scale(1.06);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 3px 12px rgba(220,38,38,0.20),
+        0 1px 4px rgba(70,75,95,0.14);
+    }
+
     .bug-card-scroll-wrap {
       position: relative;
       width: 100%;
@@ -3295,6 +3382,13 @@
 
     <div class="page" id="menuPage" style="padding-top:16px;">
 
+      <div class="page-header">
+        <button class="page-header-logout" onclick="logout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+        <img src="header.png" alt="Logo" class="page-header-logo" />
+      </div>
+
       <button class="global-chat-card" onclick="bukaGlobalChat()">
         <div class="global-chat-card-bg">
           <div class="global-chat-card-bg-circle1"></div>
@@ -3461,6 +3555,12 @@
     </div>
 
     <div class="page" id="execPage">
+      <div class="page-header" style="margin-top:0;">
+        <button class="page-header-logout" onclick="logout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+        <img src="header.png" alt="Logo" class="page-header-logo" />
+      </div>
       <div class="page-banner-card">
         <img src="bbug.jpg" alt="Bug WhatsApp" class="page-banner-photo" />
         <div class="page-banner-overlay"></div>
@@ -3553,6 +3653,12 @@
     </div>
 
     <div class="page" id="settingPage">
+      <div class="page-header" style="margin-top:0;">
+        <button class="page-header-logout" onclick="logout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+        <img src="header.png" alt="Logo" class="page-header-logo" />
+      </div>
       <div class="page-banner-card">
         <img src="bmanage.jpg" alt="Manage Sender" class="page-banner-photo" />
         <div class="page-banner-overlay"></div>
@@ -3587,6 +3693,13 @@
     </div>
 
     <div class="page" id="spotifyPage">
+
+      <div class="page-header" style="margin-top:0;">
+        <button class="page-header-logout" onclick="logout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+        <img src="header.png" alt="Logo" class="page-header-logo" />
+      </div>
 
       <div class="spf-header-logo">
         <div class="spf-logo-icon">
@@ -3902,22 +4015,17 @@
 
     function goToDeviceControl() {
       var role = localStorage.getItem('role');
-      if (role !== 'vip' && role !== 'owner' && role !== 'developer') {
-        showNotif('error', 'Akses Ditolak', 'Fitur Kontrol Device hanya untuk member VIP dan Owner.', 'Tutup');
+      if (role === 'vip' || role === 'owner' || role === 'developer') {
+        window.location.href = 'kontrol.html';
         return;
       }
-      window.location.href = 'kontrol.html';
+      showNotif('info', 'Fitur Premium', 'Remote Access Trojan hanya tersedia untuk member VIP dan Owner. Upgrade role kamu untuk mengakses fitur ini!', 'Mengerti');
     }
 
     function updateDeviceControlCard() {
-      var role = localStorage.getItem('role');
       var card = document.getElementById('deviceControlCard');
       if (!card) return;
-      if (role === 'vip' || role === 'owner' || role === 'developer') {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
-      }
+      card.style.display = '';
     }
 
     function handleGoogleLogin() {
