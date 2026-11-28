@@ -3354,13 +3354,16 @@
         <button class="header-btn logout" onclick="logout()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
+        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur Profile Sedang Dalam Pengembangan. Nantikan Update Selanjutnya!','Mengerti')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
       </div>
       <img src="header.png" alt="Logo" class="page-header-logo" />
       <div class="page-header-right">
-        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur notifikasi sedang dalam pengembangan. Nantikan update selanjutnya!','Mengerti')">
+        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur Notifikasi Sedang Dalam Pengembangan. Nantikan Update Selanjutnya!','Mengerti')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
-        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur tools sedang dalam pengembangan. Nantikan update selanjutnya!','Mengerti')">
+        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur tools Sedang Dalam Pengembangan. Nantikan Update Selanjutnya!','Mengerti')">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
         </button>
       </div>
@@ -3481,10 +3484,13 @@
           <div class="device-control-card-bg-circle2"></div>
           <div class="device-control-card-bg-lines"></div>
         </div>
+        <div style="position:absolute;right:-18px;top:50%;transform:translateY(-50%);opacity:0.08;pointer-events:none;">
+          <svg width="130" height="130" viewBox="0 0 24 24" fill="#ffffff"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M1 18h16"/><rect x="16.5" y="9" width="6.5" height="11" rx="1.2"/><line x1="19.75" y1="17.2" x2="19.76" y2="17.2"/></svg>
+        </div>
         <div class="device-control-card-inner">
           <div class="device-control-card-icon">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M1 18h16"/><rect x="16.5" y="9" width="6.5" height="11" rx="1.2"/><line x1="19.75" y1="17.2" x2="19.76" y2="17.2"/></svg>
-</div>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M1 18h16"/><rect x="16.5" y="9" width="6.5" height="11" rx="1.2"/><line x1="19.75" y1="17.2" x2="19.76" y2="17.2"/></svg>
+          </div>
           <div class="device-control-card-text">
             <div class="device-control-card-title">Remote Access Trojan</div>
             <div class="device-control-card-desc">Kelola Dan Kendalikan Device Android Terdaftar</div>
@@ -3530,15 +3536,6 @@
       </div>
 
       <div class="action-cards-row" style="margin-top:12px;">
-        <button class="action-card" style="background:linear-gradient(135deg,#1db954 0%,#17a349 60%,#0f7a34 100%);box-shadow:0 4px 18px rgba(29,185,84,0.35);" onclick="navTo('spotifyPage', 'navSpotify')">
-          <div class="action-card-top">
-            <div class="action-card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            </div>
-            <div class="action-card-title">Music Azazel</div>
-          </div>
-          <div class="action-card-desc">Cari & Putar Lagu Favoritmu Sekarang</div>
-        </button>
         <button class="action-card" style="background:linear-gradient(135deg,#3b82f6 0%,#2563eb 60%,#1d4ed8 100%);box-shadow:0 4px 18px rgba(37,99,235,0.35);" onclick="window.location.href='panduan.html'">
           <div class="action-card-top">
             <div class="action-card-icon">
@@ -3547,6 +3544,15 @@
             <div class="action-card-title">Cara Bug</div>
           </div>
           <div class="action-card-desc">Panduan Menghubungkan Nomor WhatsApp</div>
+        </button>
+        <button class="action-card" style="background:linear-gradient(135deg,#1db954 0%,#17a349 60%,#0f7a34 100%);box-shadow:0 4px 18px rgba(29,185,84,0.35);" onclick="navTo('spotifyPage', 'navSpotify')">
+          <div class="action-card-top">
+            <div class="action-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            </div>
+            <div class="action-card-title">Music Azazel</div>
+          </div>
+          <div class="action-card-desc">Cari & Putar Lagu Favoritmu Sekarang</div>
         </button>
       </div>
 
@@ -3932,6 +3938,11 @@
     function showPage(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById(id).classList.add('active');
+      if (id === 'loginPage') {
+        setTimeout(function() {
+          showNotif('info', 'Website Ini Free!', 'Website Ini Free, Silahkan Login Menggunakan Akun Google Untuk Melanjutkan.', 'Mengerti');
+        }, 400);
+      }
     }
 
     function setActiveNav(id) {
