@@ -167,20 +167,7 @@
       margin-top: 1px;
     }
 
-    .header-clear {
-      font-family: 'Evolve', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--danger);
-      background: rgba(220,38,38,0.08);
-      border: 1px solid rgba(220,38,38,0.20);
-      border-radius: var(--radius-sm);
-      padding: 6px 11px;
-      cursor: pointer;
-      transition: opacity 0.15s;
-      flex-shrink: 0;
-    }
-    .header-clear:hover { opacity: 0.75; }
+
 
     .content {
       padding: 20px 16px 0;
@@ -282,22 +269,7 @@
       margin-top: 5px;
     }
 
-    .notif-item-del {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(220,38,38,0.08);
-      border: 1px solid rgba(220,38,38,0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--danger);
-      flex-shrink: 0;
-      transition: background 0.15s;
-      margin-top: 2px;
-    }
-    .notif-item-del:hover { background: rgba(220,38,38,0.16); }
+
 
     .unread-dot {
       width: 7px;
@@ -405,7 +377,7 @@
       <div class="header-title">Notifikasi</div>
       <div class="header-sub" id="headerSub">Memuat...</div>
     </div>
-    <button class="header-clear" id="clearAllBtn" style="display:none" onclick="clearAll()">Hapus Semua</button>
+
   </div>
 
   <div class="content">
@@ -476,7 +448,7 @@
             </svg>
           </div>
           <div class="empty-title">Gagal Memuat</div>
-          <div class="empty-sub">Tidak dapat terhubung ke server.</div>
+          <div class="empty-sub">Tidak Dapat Terhubung Ke Server.</div>
         </div>`;
       document.getElementById('headerSub').textContent = 'Gagal memuat';
     }
@@ -485,11 +457,9 @@
   function renderNotif(list) {
     const container = document.getElementById('notifList');
     const sub = document.getElementById('headerSub');
-    const clearBtn = document.getElementById('clearAllBtn');
 
     if (!list || !list.length) {
       sub.textContent = 'Tidak ada notifikasi';
-      clearBtn.style.display = 'none';
       container.innerHTML = `
         <div class="empty-state">
           <div class="empty-icon">
@@ -499,14 +469,13 @@
             </svg>
           </div>
           <div class="empty-title">Belum Ada Notifikasi</div>
-          <div class="empty-sub">Notifikasi dari bot Telegram<br>akan muncul di sini.</div>
+          <div class="empty-sub">Notifikasi Dari Owner<br>Akan Muncul Di Sini.</div>
         </div>`;
       return;
     }
 
     const unreadCount = list.filter(n => isUnread(n.createdAt)).length;
-    sub.textContent = unreadCount > 0 ? unreadCount + ' notifikasi baru' : list.length + ' notifikasi';
-    clearBtn.style.display = '';
+    sub.textContent = unreadCount > 0 ? unreadCount + ' Notifikasi Baru' : list.length + ' Notifikasi';
 
     const today = list.filter(n => isToday(n.createdAt));
     const older = list.filter(n => !isToday(n.createdAt));
@@ -534,46 +503,14 @@
         ${unread ? '<div class="unread-dot"></div>' : ''}
         <div class="notif-item-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
           </svg>
         </div>
         <div class="notif-item-body">
           <div class="notif-item-msg">${escHtml(n.pesan)}</div>
           <div class="notif-item-time">${timeAgo(n.createdAt)}</div>
         </div>
-        <button class="notif-item-del" onclick="deleteOne('${n.id}')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
       </div>`;
-  }
-
-  async function deleteOne(id) {
-    const el = document.getElementById('notif-' + id);
-    if (el) { el.style.opacity = '0.4'; el.style.pointerEvents = 'none'; }
-    await API_BASE_READY;
-    const token = getToken();
-    try {
-      await fetch(API_BASE + '/api/notifikasi/' + id, {
-        method: 'DELETE',
-        headers: { 'x-token': token }
-      });
-    } catch {}
-    loadNotif();
-  }
-
-  async function clearAll() {
-    await API_BASE_READY;
-    const token = getToken();
-    try {
-      await fetch(API_BASE + '/api/notifikasi', {
-        method: 'DELETE',
-        headers: { 'x-token': token }
-      });
-    } catch {}
-    loadNotif();
   }
 
   function escHtml(str) {
