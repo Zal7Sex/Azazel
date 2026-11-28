@@ -4989,11 +4989,7 @@
       document.getElementById('qrisZoomOverlay').classList.remove('show');
     }
 
-    window.addEventListener('load', function() {
-      setTimeout(function() {
-        showNotif('info', 'Website Ini Free!', 'Website Ini Free, Silahkan Login Menggunakan Akun Google Untuk Melanjutkan.', 'Mengerti');
-      }, 500);
-    });
+
 
     renderBugCards();
 
@@ -5008,8 +5004,7 @@
         const wibMs = utcMs + wibOffset * 60000;
         const wibDate = new Date(wibMs);
 
-        const dayIndex = Math.floor(wibMs / (1000 * 60 * 60 * 24));
-        const kata = list[dayIndex % list.length];
+        const kata = list[Math.floor(Math.random() * list.length)];
 
         const pad = n => String(n).padStart(2, '0');
         const jam = pad(wibDate.getHours());
