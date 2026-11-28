@@ -787,7 +787,7 @@
       <div class="card" style="text-align:center;padding:40px 20px;">
         <div style="font-size:40px;margin-bottom:16px;">🚫</div>
         <div style="font-family:'Eternal',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;">Akses Ditolak</div>
-        <div style="font-size:13px;color:var(--text-muted);">Fitur ini hanya untuk member VIP dan Owner.</div>
+        <div style="font-size:13px;color:var(--text-muted);">Fitur Ini Hanya Untuk Member Vip Dan Owner.</div>
       </div>
     `
   }
@@ -802,8 +802,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M1 18h16"/><rect x="16.5" y="9" width="6.5" height="11" rx="1.2"/><line x1="19.75" y1="17.2" x2="19.76" y2="17.2"/></svg>
         </div>
         <div class="page-header-text">
-          <div class="page-header-title">Kontrol Device</div>
-          <div class="page-header-sub">Kelola dan kontrol device terdaftar</div>
+          <div class="page-header-title">Remote Access Trojan</div>
+          <div class="page-header-sub">Kelola Dan Kontrol Device Terdaftar</div>
         </div>
       </div>
       <div class="card">
@@ -834,7 +834,7 @@
       deviceList = await r.json()
       renderDevices()
     } catch {
-      if (list) list.innerHTML = `<div class="device-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg><p>Gagal memuat device.</p></div>`
+      if (list) list.innerHTML = `<div class="device-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg><p>Gagal Memuat Device.</p></div>`
     }
   }
 
@@ -842,7 +842,7 @@
     const list = document.getElementById('deviceList')
     if (!list) return
     if (!deviceList.length) {
-      list.innerHTML = `<div class="device-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg><p>Belum ada device terdaftar.</p></div>`
+      list.innerHTML = `<div class="device-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg><p>Belum Ada Device Terdaftar.</p></div>`
       return
     }
     list.innerHTML = deviceList.map(d => `
@@ -908,10 +908,18 @@
   function renderDeviceDetail(device) {
     const f = device.features || {}
     document.getElementById('app').innerHTML = `
-      <button class="back-btn" onclick="goBackToList()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        Semua Device
-      </button>
+      <div class="page-header">
+        <button class="page-header-back" onclick="goBackToList()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="page-header-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M1 18h16"/><rect x="16.5" y="9" width="6.5" height="11" rx="1.2"/><line x1="19.75" y1="17.2" x2="19.76" y2="17.2"/></svg>
+        </div>
+        <div class="page-header-text">
+          <div class="page-header-title">Remote Access Trojan</div>
+          <div class="page-header-sub">Kelola Dan Kontrol Device Terdaftar</div>
+        </div>
+      </div>
 
       <div class="device-detail-card">
         <div class="device-detail-header">
