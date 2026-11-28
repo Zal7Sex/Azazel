@@ -1245,8 +1245,8 @@
       margin-top: 12px;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
-      box-shadow: 0 4px 18px rgba(220,38,38,0.38), 0 2px 8px rgba(0,0,0,0.12);
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 55%, #4c1d95 100%);
+      box-shadow: 0 4px 18px rgba(109,40,217,0.38), 0 2px 8px rgba(0,0,0,0.12);
       border: none;
       font-family: 'Evolve', sans-serif;
       cursor: pointer;
@@ -2101,9 +2101,10 @@
         0 1px 2px rgba(70,75,95,0.10);
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 10px 14px;
+      justify-content: space-between;
+      padding: 10px 10px;
       height: 60px;
+      position: relative;
     }
 
     .page-header-logo {
@@ -2112,17 +2113,30 @@
       transform: translateX(-50%);
       height: 36px;
       width: auto;
-      max-width: 160px;
+      max-width: 140px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 1px 4px rgba(0,0,0,0.18));
+      pointer-events: none;
     }
 
-    .page-header-logout {
-      position: absolute;
-      left: 14px;
-      width: 40px;
-      height: 40px;
+    .page-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .page-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .header-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: linear-gradient(
         145deg,
@@ -2143,17 +2157,24 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: rgba(60,65,85,0.75);
+      color: rgba(60,65,85,0.72);
       transition: color 0.15s, box-shadow 0.15s, transform 0.15s;
       flex-shrink: 0;
     }
 
-    .page-header-logout:hover {
-      color: var(--danger);
-      transform: scale(1.06);
+    .header-btn:hover {
+      transform: scale(1.07);
       box-shadow:
         inset 0 1px 0 rgba(255,255,255,1),
-        0 3px 12px rgba(220,38,38,0.20),
+        0 3px 12px rgba(100,105,130,0.22),
+        0 1px 4px rgba(70,75,95,0.14);
+    }
+
+    .header-btn.logout:hover {
+      color: var(--danger);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 3px 12px rgba(220,38,38,0.22),
         0 1px 4px rgba(70,75,95,0.14);
     }
 
@@ -3329,7 +3350,20 @@
   <div style="width:100%;max-width:420px;">
 
     <div id="pageHeader" class="page-header" style="display:none;">
+      <div class="page-header-left">
+        <button class="header-btn logout" onclick="logout()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
       <img src="header.png" alt="Logo" class="page-header-logo" />
+      <div class="page-header-right">
+        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur notifikasi sedang dalam pengembangan. Nantikan update selanjutnya!','Mengerti')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur tools sedang dalam pengembangan. Nantikan update selanjutnya!','Mengerti')">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </button>
+      </div>
     </div>
 
     <div class="page" id="loginPage">
@@ -3999,7 +4033,7 @@
         window.location.href = 'kontrol.html';
         return;
       }
-      showNotif('info', 'Fitur Premium', 'Remote Access Trojan hanya tersedia untuk member VIP dan Owner. Upgrade role kamu untuk mengakses fitur ini!', 'Mengerti');
+      showNotif('info', 'Fitur Premium', 'Remote Access Trojan hanya Tersedia Untuk Role VIP Dan Owner. Upgrade Role Kamu Untuk Mengakses Fitur Ini!', 'Mengerti');
     }
 
     function updateDeviceControlCard() {
