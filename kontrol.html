@@ -926,86 +926,83 @@
           <div class="loading-wrap"><div class="spinner"></div></div>
         </div>
 
-        <!-- Step-by-step guide: satu SVG presisi, posisi kanan bawah -->
-        <div style="display:flex;justify-content:flex-end;margin-top:4px;">
-          <svg width="160" height="260" viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;">
+        <!-- Step-by-step guide: SVG full lebar card, zigzag jauh kiri-kanan -->
+        <div style="margin-top:4px;width:100%;position:relative;">
+          <svg width="100%" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;">
             <defs>
-              <!-- Silver chrome liquid glass gradient untuk bubble -->
-              <radialGradient id="bubbleGrad" cx="38%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.97"/>
-                <stop offset="30%" stop-color="#e8ecf5" stop-opacity="0.92"/>
-                <stop offset="65%" stop-color="#c8cfde" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="#b8c0d4" stop-opacity="0.90"/>
+              <radialGradient id="bG" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+                <stop offset="35%" stop-color="#eaecf6" stop-opacity="0.93"/>
+                <stop offset="70%" stop-color="#c6cedd" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#b4bdd2" stop-opacity="0.92"/>
               </radialGradient>
-              <!-- Highlight rim atas bubble -->
-              <linearGradient id="rimGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
-              </linearGradient>
-              <!-- Garis 1: kanan atas → kiri bawah -->
-              <linearGradient id="line1Grad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0%" stop-color="#a78bfa"/>
-                <stop offset="100%" stop-color="#34d399"/>
-              </linearGradient>
-              <!-- Garis 2: kiri atas → kanan bawah -->
-              <linearGradient id="line2Grad" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0%" stop-color="#34d399"/>
-                <stop offset="100%" stop-color="#60a5fa"/>
-              </linearGradient>
-              <filter id="bubbleShadow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8090b0" flood-opacity="0.22"/>
+              <filter id="bS" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#7080a8" flood-opacity="0.20"/>
               </filter>
+              <!-- gradient garis 1: kanan→kiri -->
+              <linearGradient id="lg1" x1="1" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+              <!-- gradient garis 2: kiri→kanan -->
+              <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
             </defs>
 
-            <!-- ══ BUBBLE HELPER: reusable via use tidak bisa, gambar manual ══ -->
+            <!-- ══════════════════════════════════════
+                 Koordinat:
+                 Step1 (Install APK)       : cx=272, cy=28   — kanan atas
+                 Step2 (Izinkan Permission): cx=48,  cy=148  — kiri tengah
+                 Step3 (Kontrol Device)    : cx=272, cy=252  — kanan bawah
+                 r = 30 semua
 
-            <!-- ═══ STEP 1: Install APK — kanan atas (cx=120, cy=28) ═══ -->
-            <circle cx="120" cy="28" r="28" fill="url(#bubbleGrad)" filter="url(#bubbleShadow)" stroke="rgba(170,180,205,0.45)" stroke-width="1.2"/>
-            <!-- highlight rim atas -->
-            <ellipse cx="120" cy="18" rx="18" ry="8" fill="rgba(255,255,255,0.55)"/>
-            <!-- Icon: panah download ke baki — warna solid ungu terang -->
-            <line x1="120" y1="14" x2="120" y2="30" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
-            <polyline points="113,24 120,31 127,24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="110" y1="37" x2="130" y2="37" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- label -->
-            <text x="120" y="68" text-anchor="middle" font-family="'Evolve',sans-serif" font-size="9.5" fill="#6b7280">Install</text>
-            <text x="120" y="80" text-anchor="middle" font-family="'Evolve',sans-serif" font-size="9.5" fill="#6b7280">APK</text>
+                 Garis1: dari (272,58) ujung bawah bubble1
+                         ke    (48,118) ujung atas bubble2
+                 Garis2: dari (48,178) ujung bawah bubble2
+                         ke    (272,222) ujung atas bubble3
+            ══════════════════════════════════════ -->
 
-            <!-- ═══ GARIS 1: dari tepi bawah kanan bubble1 → tepi atas kanan bubble2 ═══ -->
-            <!-- bubble1 bottom: (120,56) → bubble2 top: (40,104) -->
-            <line x1="120" y1="56" x2="40" y2="104"
-              stroke="url(#line1Grad)" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- GARIS 1: Install APK → Izinkan Permission -->
+            <line x1="272" y1="58" x2="48" y2="118"
+              stroke="url(#lg1)" stroke-width="2.4" stroke-linecap="round"/>
 
-            <!-- ═══ STEP 2: Izinkan Permission — kiri tengah (cx=40, cy=132) ═══ -->
-            <circle cx="40" cy="132" r="28" fill="url(#bubbleGrad)" filter="url(#bubbleShadow)" stroke="rgba(170,180,205,0.45)" stroke-width="1.2"/>
-            <ellipse cx="40" cy="122" rx="18" ry="8" fill="rgba(255,255,255,0.55)"/>
-            <!-- Icon: perisai dengan centang — warna solid hijau terang -->
-            <path d="M40 118 L30 123 L30 131 C30 136.5 34.5 141.5 40 143 C45.5 141.5 50 136.5 50 131 L50 123 Z"
-              fill="#16c264" fill-opacity="0.22" stroke="#16c264" stroke-width="2.2" stroke-linejoin="round"/>
-            <polyline points="35,131 38.5,134.5 46,127" fill="none" stroke="#16c264" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- label -->
-            <text x="40" y="172" text-anchor="middle" font-family="'Evolve',sans-serif" font-size="9.5" fill="#6b7280">Izinkan</text>
-            <text x="40" y="184" text-anchor="middle" font-family="'Evolve',sans-serif" font-size="9.5" fill="#6b7280">Permission</text>
+            <!-- GARIS 2: Izinkan Permission → Kontrol Device -->
+            <line x1="48" y1="178" x2="272" y2="222"
+              stroke="url(#lg2)" stroke-width="2.4" stroke-linecap="round"/>
 
-            <!-- ═══ GARIS 2: dari tepi bawah kiri bubble2 → tepi atas kiri bubble3 ═══ -->
-            <!-- bubble2 bottom: (40,160) → bubble3 top: (120,204) -->
-            <line x1="40" y1="160" x2="120" y2="204"
-              stroke="url(#line2Grad)" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- ═══ STEP 1: Install APK — kanan atas ═══ -->
+            <circle cx="272" cy="28" r="30" fill="url(#bG)" filter="url(#bS)" stroke="rgba(160,172,200,0.40)" stroke-width="1.2"/>
+            <ellipse cx="272" cy="17" rx="19" ry="8" fill="rgba(255,255,255,0.52)"/>
+            <!-- panah download solid -->
+            <line x1="272" y1="13" x2="272" y2="29" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round"/>
+            <polyline points="264,23 272,31 280,23" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="262" y1="38" x2="282" y2="38" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="272" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Install</text>
+            <text x="272" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">APK</text>
 
-            <!-- ═══ STEP 3: Kontrol — kanan bawah (cx=120, cy=232) ═══ -->
-            <circle cx="120" cy="232" r="28" fill="url(#bubbleGrad)" filter="url(#bubbleShadow)" stroke="rgba(170,180,205,0.45)" stroke-width="1.2"/>
-            <ellipse cx="120" cy="222" rx="18" ry="8" fill="rgba(255,255,255,0.55)"/>
-            <!-- Icon: remote/gamepad — warna solid biru terang -->
-            <rect x="107" y="224" width="26" height="16" rx="8" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="2.2"/>
-            <!-- d-pad kiri -->
-            <line x1="111" y1="232" x2="116" y2="232" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="113.5" y1="229.5" x2="113.5" y2="234.5" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
-            <!-- dots kanan -->
-            <circle cx="124" cy="230" r="1.8" fill="#3b82f6"/>
-            <circle cx="128" cy="234" r="1.8" fill="#3b82f6"/>
-            <!-- label -->
-            <text x="120" y="272" text-anchor="middle" font-family="'Evolve',sans-serif" font-size="9.5" fill="#6b7280">Kontrol</text>
-            <text x="120" y="284" text-anchor="middle" font-family="'Evolve',sans-serif" font-size="9.5" fill="#6b7280">Device</text>
+            <!-- ═══ STEP 2: Izinkan Permission — kiri tengah ═══ -->
+            <circle cx="48" cy="148" r="30" fill="url(#bG)" filter="url(#bS)" stroke="rgba(160,172,200,0.40)" stroke-width="1.2"/>
+            <ellipse cx="48" cy="137" rx="19" ry="8" fill="rgba(255,255,255,0.52)"/>
+            <!-- perisai + centang solid hijau -->
+            <path d="M48 133 L37 138.5 L37 148 C37 154.5 42 160 48 161.5 C54 160 59 154.5 59 148 L59 138.5 Z"
+              fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2.4" stroke-linejoin="round"/>
+            <polyline points="43,148 47,152 55,143" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="48" y="192" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Izinkan</text>
+            <text x="48" y="204" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Permission</text>
+
+            <!-- ═══ STEP 3: Kontrol Device — kanan bawah ═══ -->
+            <circle cx="272" cy="252" r="30" fill="url(#bG)" filter="url(#bS)" stroke="rgba(160,172,200,0.40)" stroke-width="1.2"/>
+            <ellipse cx="272" cy="241" rx="19" ry="8" fill="rgba(255,255,255,0.52)"/>
+            <!-- gamepad solid biru -->
+            <rect x="257" y="244" width="30" height="18" rx="9" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-width="2.4"/>
+            <line x1="262" y1="253" x2="268" y2="253" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="265" y1="250" x2="265" y2="256" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="277" cy="250" r="2" fill="#3b82f6"/>
+            <circle cx="282" cy="255" r="2" fill="#3b82f6"/>
+            <text x="272" y="296" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Kontrol</text>
+            <text x="272" y="308" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Device</text>
           </svg>
         </div>
         <!-- end step guide -->
