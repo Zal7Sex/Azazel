@@ -64,7 +64,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: 24px 24px 100px;
+      padding: 24px 24px 120px;
     }
 
 
@@ -648,124 +648,121 @@
 
     .delete-device-btn:hover { opacity: 0.78; }
 
-    /* Step-by-step guide */
-    .steps-guide {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      padding: 6px 0 2px 0;
-      position: relative;
+    @keyframes btnPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.93); }
+      70% { transform: scale(1.04); }
+      100% { transform: scale(1); }
     }
+    .btn-click { animation: btnPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
 
-    .step-row {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      position: relative;
+    @keyframes navPop {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(0.85) translateY(2px); }
+      70% { transform: scale(1.1) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); }
     }
+    .nav-click { animation: navPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
 
-    .step-row.left {
-      align-items: flex-start;
-      padding-left: 8px;
-    }
-
-    .step-connector {
-      width: 2px;
-      height: 0;
-      background: linear-gradient(to bottom, rgba(180,185,210,0.7), rgba(140,148,180,0.5));
-      border-radius: 2px;
-      margin-right: 27px;
-      flex-shrink: 0;
-    }
-
-    .step-connector.left {
-      margin-right: 0;
-      margin-left: 27px;
-    }
-
-    /* Diagonal connector lines */
-    .step-diag-wrap {
-      width: 100%;
-      position: relative;
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.72) 0%,
+        rgba(210,215,225,0.60) 25%,
+        rgba(255,255,255,0.80) 50%,
+        rgba(195,200,215,0.55) 75%,
+        rgba(230,232,240,0.70) 100%
+      );
+      backdrop-filter: blur(28px) saturate(1.8);
+      -webkit-backdrop-filter: blur(28px) saturate(1.8);
+      border-top: 1px solid rgba(255,255,255,0.90);
+      border-left: 1px solid rgba(255,255,255,0.75);
+      border-right: 1px solid rgba(180,185,200,0.40);
+      border-bottom: 1px solid rgba(160,165,180,0.35);
       display: flex;
       align-items: center;
-      flex-shrink: 0;
-      overflow: visible;
+      padding: 8px 12px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 1px 0 0 rgba(255,255,255,0.65),
+        inset 0 -1px 0 rgba(140,145,160,0.20),
+        0 8px 32px rgba(140,145,165,0.30),
+        0 2px 8px rgba(100,105,120,0.18),
+        0 1px 2px rgba(80,85,100,0.12);
+      border-radius: 999px;
+      width: calc(100% - 48px);
+      max-width: 380px;
+      gap: 0;
     }
 
-    .step-bubble {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .bottom-nav-item {
+      flex: 1;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
-      /* Silver chrome liquid glass */
-      background: linear-gradient(145deg,
-        rgba(255,255,255,0.92) 0%,
-        rgba(220,225,240,0.85) 25%,
-        rgba(190,198,220,0.80) 55%,
-        rgba(210,215,232,0.88) 80%,
-        rgba(240,242,250,0.90) 100%
-      );
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(255,255,255,0.90);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255,255,255,0.95),
-        inset 1px 0 0 rgba(255,255,255,0.70),
-        inset -1px -1px 0 rgba(140,148,175,0.25),
-        0 4px 16px rgba(100,108,140,0.22),
-        0 1px 4px rgba(80,88,120,0.14),
-        0 0 0 1px rgba(170,178,205,0.30);
-    }
-
-    .step-bubble svg {
-      filter: drop-shadow(0 1px 2px rgba(60,70,100,0.25));
-    }
-
-    .step-label {
+      gap: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 4px;
       font-family: 'Evolve', sans-serif;
-      font-size: 9.5px;
-      color: var(--text-secondary);
+      font-size: 9px;
+      color: rgba(60,65,80,0.50);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+      position: relative;
       text-align: center;
-      margin-top: 5px;
-      max-width: 70px;
-      line-height: 1.3;
-      letter-spacing: 0.01em;
     }
 
-    .step-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .bottom-nav-item svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      display: block;
+      margin: 0 auto;
     }
 
-    .steps-layout {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0;
-      margin-top: 14px;
+    .bottom-nav-item.active {
+      color: #ffffff;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(220,225,235,0.80) 50%,
+        rgba(255,255,255,0.85) 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.80),
+        0 2px 8px rgba(120,125,145,0.22),
+        0 1px 3px rgba(80,85,100,0.14);
     }
 
-    .steps-visual {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      padding-right: 0;
-      gap: 0;
+    .bottom-nav-item.active svg {
+      transform: scale(1.12);
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.30));
     }
 
-    .sv-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-end;
-      width: 100%;
-      gap: 0;
+    .bottom-nav-item:hover:not(.active) {
+      color: rgba(30,35,50,0.75);
+      background: rgba(255,255,255,0.35);
     }
 
+    .bottom-nav-sep {
+      width: 1px;
+      height: 20px;
+      background: linear-gradient(to bottom, transparent, rgba(120,125,145,0.25), transparent);
+      border-radius: 1px;
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
   </style>
 </head>
 <body>
@@ -825,6 +822,31 @@
 
 <input type="file" id="videoFileInput" accept="video/*" style="display:none" onchange="handleVideoUpload(this)" />
 <input type="file" id="wallpaperFileInput" accept="image/*" style="display:none" onchange="handleWallpaperUpload(this)" />
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bottom-nav-item active" id="navKontrol" onclick="navTo('navKontrol')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="14" height="10" rx="1.5"/>
+      <path d="M1 18h16"/>
+      <rect x="16.5" y="9" width="6.5" height="11" rx="1.2"/>
+      <line x1="19.75" y1="17.2" x2="19.76" y2="17.2"/>
+    </svg>
+  </button>
+  <div class="bottom-nav-sep"></div>
+  <button class="bottom-nav-item" id="navBuild" onclick="goToBuildApp()">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24A11.46 11.46 0 0 0 12 8c-1.6 0-3.1.33-4.47.91L5.65 5.67a.637.637 0 0 0-.83-.22c-.3.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 0 0 1 19h22a10.78 10.78 0 0 0-5.4-9.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+    </svg>
+  </button>
+  <div class="bottom-nav-sep"></div>
+  <button class="bottom-nav-item" id="navPanduan" onclick="goToPanduan()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+  </button>
+</nav>
 
 <script>
   var BASE = '';
@@ -925,63 +947,7 @@
         <div class="device-list" id="deviceList">
           <div class="loading-wrap"><div class="spinner"></div></div>
         </div>
-
       </div>
-
-      <svg width="100%" viewBox="0 0 320 310" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible;margin-top:0;">
-        <defs>
-          <radialGradient id="bG" cx="38%" cy="28%" r="68%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
-            <stop offset="35%" stop-color="#eaecf6" stop-opacity="0.93"/>
-            <stop offset="70%" stop-color="#c6cedd" stop-opacity="0.88"/>
-            <stop offset="100%" stop-color="#b4bdd2" stop-opacity="0.92"/>
-          </radialGradient>
-          <filter id="bS" x="-40%" y="-40%" width="180%" height="180%">
-            <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#7080a8" flood-opacity="0.20"/>
-          </filter>
-          <linearGradient id="lg1" x1="1" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
-            <stop offset="0%" stop-color="#a78bfa"/>
-            <stop offset="100%" stop-color="#10b981"/>
-          </linearGradient>
-          <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-            <stop offset="0%" stop-color="#10b981"/>
-            <stop offset="100%" stop-color="#3b82f6"/>
-          </linearGradient>
-        </defs>
-
-        <!-- GARIS 1: bawah bubble1 (272,58) → atas bubble2 (48,118) -->
-        <line x1="272" y1="58" x2="48" y2="118" stroke="url(#lg1)" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- GARIS 2: bawah bubble2 (48,178) → atas bubble3 (272,222) -->
-        <line x1="48" y1="178" x2="272" y2="222" stroke="url(#lg2)" stroke-width="2.4" stroke-linecap="round"/>
-
-        <!-- STEP 1: Install APK — kanan atas -->
-        <circle cx="272" cy="28" r="30" fill="url(#bG)" filter="url(#bS)" stroke="rgba(160,172,200,0.40)" stroke-width="1.2"/>
-        <ellipse cx="272" cy="17" rx="19" ry="8" fill="rgba(255,255,255,0.52)"/>
-        <line x1="272" y1="13" x2="272" y2="29" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round"/>
-        <polyline points="264,23 272,31 280,23" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="262" y1="38" x2="282" y2="38" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round"/>
-        <text x="272" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Install</text>
-        <text x="272" y="84" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">APK</text>
-
-        <!-- STEP 2: Izinkan Permission — kiri tengah -->
-        <circle cx="48" cy="148" r="30" fill="url(#bG)" filter="url(#bS)" stroke="rgba(160,172,200,0.40)" stroke-width="1.2"/>
-        <ellipse cx="48" cy="137" rx="19" ry="8" fill="rgba(255,255,255,0.52)"/>
-        <path d="M48 133 L37 138.5 L37 148 C37 154.5 42 160 48 161.5 C54 160 59 154.5 59 148 L59 138.5 Z" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2.4" stroke-linejoin="round"/>
-        <polyline points="43,148 47,152 55,143" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="48" y="192" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Izinkan</text>
-        <text x="48" y="204" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Permission</text>
-
-        <!-- STEP 3: Kontrol Device — kanan bawah -->
-        <circle cx="272" cy="252" r="30" fill="url(#bG)" filter="url(#bS)" stroke="rgba(160,172,200,0.40)" stroke-width="1.2"/>
-        <ellipse cx="272" cy="241" rx="19" ry="8" fill="rgba(255,255,255,0.52)"/>
-        <rect x="257" y="244" width="30" height="18" rx="9" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-width="2.4"/>
-        <line x1="262" y1="253" x2="268" y2="253" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round"/>
-        <line x1="265" y1="250" x2="265" y2="256" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="277" cy="250" r="2" fill="#3b82f6"/>
-        <circle cx="282" cy="255" r="2" fill="#3b82f6"/>
-        <text x="272" y="296" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Kontrol</text>
-        <text x="272" y="308" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">Device</text>
-      </svg>
     `
   }
 
@@ -1170,7 +1136,7 @@
         <div class="feature-row">
           <div class="feature-row-top">
             <div class="feature-row-icon red">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><circle cx="12" cy="12" r="2" fill="white" stroke="none"/><circle cx="12" cy="2" r="1.2" fill="white" stroke="none"/><circle cx="12" cy="22" r="1.2" fill="white" stroke="none"/><circle cx="2" cy="12" r="1.2" fill="white" stroke="none"/><circle cx="22" cy="12" r="1.2" fill="white" stroke="none"/><circle cx="4.93" cy="4.93" r="1.2" fill="white" stroke="none"/><circle cx="19.07" cy="19.07" r="1.2" fill="white" stroke="none"/><circle cx="19.07" cy="4.93" r="1.2" fill="white" stroke="none"/><circle cx="4.93" cy="19.07" r="1.2" fill="white" stroke="none"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
             </div>
             <label class="toggle-wrap">
               <input type="checkbox" id="toggle-freezelayar" ${f.freezeLayar ? 'checked' : ''} onchange="handleToggle(this, 'freezelayar', 'freezelayar_off')" />
@@ -1196,7 +1162,7 @@
         <div class="feature-row">
           <div class="feature-row-top">
             <div class="feature-row-icon blue">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="12" y1="4" x2="10" y2="20"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
             <label class="toggle-wrap">
               <input type="checkbox" id="toggle-lockhtml" ${f.lockHtml ? 'checked' : ''} onchange="handleLockHtmlToggle(this)" />
@@ -1419,6 +1385,30 @@
   }
 
   init()
+
+  function navTo(activeId) {
+    document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+    const el = document.getElementById(activeId);
+    if (el) el.classList.add('active');
+  }
+
+  function goToBuildApp() {
+    window.location.href = 'buildapp.html';
+  }
+
+  function goToPanduan() {
+    window.location.href = 'panduanrat.html';
+  }
+
+  document.addEventListener('click', function(e) {
+    const navBtn = e.target.closest('.bottom-nav-item');
+    if (navBtn) {
+      navBtn.classList.remove('nav-click');
+      void navBtn.offsetWidth;
+      navBtn.classList.add('nav-click');
+      navBtn.addEventListener('animationend', () => navBtn.classList.remove('nav-click'), { once: true });
+    }
+  });
 </script>
 </body>
 </html>
