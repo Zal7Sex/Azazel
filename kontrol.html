@@ -159,26 +159,58 @@
     }
 
     .device-card {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: var(--bg);
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: none;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 55%, #14532d 100%);
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(22,163,74,0.35);
+      margin-bottom: 10px;
+    }
+
+    .device-card::before {
+      content: '';
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+
+    .device-card::after {
+      content: '';
+      position: absolute;
+      right: 32px;
+      top: -20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+
+    .device-card-bg-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.12;
+      pointer-events: none;
     }
 
     .device-card:hover {
-      border-color: var(--danger);
-      background: var(--danger-light);
-      box-shadow: 0 2px 8px rgba(124,58,237,0.08);
-    }
-
-    .device-card.selected {
-      border-color: var(--danger);
-      background: var(--danger-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(22,163,74,0.45);
     }
 
     .device-status-dot {
@@ -188,8 +220,11 @@
       flex-shrink: 0;
     }
 
-    .device-status-dot.online { background: var(--success); }
-    .device-status-dot.offline { background: var(--text-muted); }
+    .device-status-dot.online {
+      background: #bbf7d0;
+      box-shadow: 0 0 0 3px rgba(187,247,208,0.3);
+    }
+    .device-status-dot.offline { background: rgba(255,255,255,0.4); }
 
     .device-card-info { flex: 1; min-width: 0; }
 
@@ -197,7 +232,7 @@
       font-family: 'Eternal', sans-serif;
       font-size: 14px;
       font-weight: 600;
-      color: var(--text-primary);
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -205,12 +240,12 @@
 
     .device-card-meta {
       font-size: 11px;
-      color: var(--text-muted);
+      color: rgba(255,255,255,0.72);
       margin-top: 2px;
     }
 
     .device-card-arrow {
-      color: var(--text-muted);
+      color: rgba(255,255,255,0.7);
       flex-shrink: 0;
     }
 
@@ -933,20 +968,18 @@
           <div class="page-header-sub">Kelola Dan Kontrol Device Android</div>
         </div>
       </div>
-      <div class="card">
-        <div class="section-header-row">
-          <div class="section-label">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
-            Device Kamu
-          </div>
-          <button class="refresh-btn" onclick="loadDevices()">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            Refresh
-          </button>
+      <div class="section-header-row" style="margin-top:4px;">
+        <div class="section-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>
+          Device Online
         </div>
-        <div class="device-list" id="deviceList">
-          <div class="loading-wrap"><div class="spinner"></div></div>
-        </div>
+        <button class="refresh-btn" onclick="loadDevices()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Refresh
+        </button>
+      </div>
+      <div class="device-list" id="deviceList">
+        <div class="loading-wrap"><div class="spinner"></div></div>
       </div>
     `
   }
@@ -968,19 +1001,23 @@
   function renderDevices() {
     const list = document.getElementById('deviceList')
     if (!list) return
-    if (!deviceList.length) {
-      list.innerHTML = `<div class="device-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg><p>Belum Ada Device Terdaftar.</p></div>`
+    const onlineDevices = deviceList.filter(d => d.status === 'online')
+    if (!onlineDevices.length) {
+      list.innerHTML = `<div class="device-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg><p>Tidak Ada Device Online Saat Ini.</p></div>`
       return
     }
-    list.innerHTML = deviceList.map(d => `
+    list.innerHTML = onlineDevices.map(d => `
       <div class="device-card" onclick="openDevice('${d.id}')">
-        <div class="device-status-dot ${d.status}"></div>
+        <div class="device-card-bg-icon">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1" fill="#14532d"/></svg>
+        </div>
+        <div class="device-status-dot online"></div>
         <div class="device-card-info">
           <div class="device-card-name">${escHtml(d.name)}</div>
-          <div class="device-card-meta">${escHtml(d.model || 'Unknown Model')} · ${d.status === 'online' ? 'Online' : 'Offline'}</div>
+          <div class="device-card-meta">${escHtml(d.model || 'Unknown Model')} · Online</div>
         </div>
         <div class="device-card-arrow">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
       </div>
     `).join('')
