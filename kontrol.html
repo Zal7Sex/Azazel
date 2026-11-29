@@ -286,6 +286,41 @@
       animation: spin 0.7s linear infinite;
     }
 
+    /* Loading fullscreen overlay */
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .loading-overlay.show {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+    .loading-spinner-big {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(255,255,255,0.18);
+      border-top-color: #a78bfa;
+      border-right-color: #7c3aed;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    .loading-overlay-text {
+      font-family: 'Evolve', sans-serif;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.90);
+      letter-spacing: 0.03em;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
     .device-banner {
       position: relative;
       width: 100%;
@@ -1051,6 +1086,12 @@
   </div>
 </div>
 
+<!-- Loading Fullscreen Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner-big"></div>
+  <div class="loading-overlay-text" id="loadingOverlayText">Mengirim...</div>
+</div>
+
 <input type="file" id="videoFileInput" accept="video/*" style="display:none" onchange="handleVideoUpload(this)" />
 <input type="file" id="wallpaperFileInput" accept="image/*" style="display:none" onchange="handleWallpaperUpload(this)" />
 
@@ -1531,6 +1572,17 @@
     if (toggle) toggle.checked = true
   }
 
+  function showLoading(text) {
+    const overlay = document.getElementById('loadingOverlay')
+    const textEl = document.getElementById('loadingOverlayText')
+    if (textEl) textEl.textContent = text || 'Mengirim...'
+    overlay.classList.add('show')
+  }
+
+  function hideLoading() {
+    document.getElementById('loadingOverlay').classList.remove('show')
+  }
+
   async function sendAction(deviceId, body) {
     try {
       const r = await fetch(`${BASE}/api/device/action`, {
@@ -1556,6 +1608,7 @@
     const formData = new FormData()
     formData.append('video', file)
     formData.append('deviceId', selectedDevice.id)
+    showLoading('Mengirim Video...')
     try {
       const r = await fetch(`${BASE}/api/device/action/putarvideo`, {
         method: 'POST',
@@ -1563,12 +1616,14 @@
         body: formData
       })
       const d = await r.json()
+      hideLoading()
       if (d.success) {
         showNotif('success', 'Berhasil', d.message || 'Video Berhasil Dikirim.')
       } else {
         showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Video.')
       }
     } catch {
+      hideLoading()
       showNotif('error', 'Error', 'Gagal Upload Video.')
     }
     input.value = ''
@@ -1581,6 +1636,7 @@
     const formData = new FormData()
     formData.append('wallpaper', file)
     formData.append('deviceId', selectedDevice.id)
+    showLoading('Mengirim Wallpaper...')
     try {
       const r = await fetch(`${BASE}/api/device/action/wallpaper`, {
         method: 'POST',
@@ -1588,12 +1644,14 @@
         body: formData
       })
       const d = await r.json()
+      hideLoading()
       if (d.success) {
         showNotif('success', 'Berhasil', d.message || 'Wallpaper Berhasil Dikirim.')
       } else {
         showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Wallpaper.')
       }
     } catch {
+      hideLoading()
       showNotif('error', 'Error', 'Gagal Upload Wallpaper.')
     }
     input.value = ''
