@@ -1018,8 +1018,8 @@
   <div class="input-sheet">
     <div class="input-sheet-title">LOCK DEVICE</div>
     <div class="input-sheet-desc">Masukkan Pesan Lock Dan PIN 4 Angka Untuk Mengunci Device.</div>
-    <input class="input-field" id="lockTextInput" placeholder="Pesan yang tampil di layar..." />
-    <input class="input-field" id="lockPinInput" placeholder="PIN 4 angka (contoh: 1234)" maxlength="4" inputmode="numeric" />
+    <input class="input-field" id="lockTextInput" placeholder="Pesan Yang Tampil Di Layar..." />
+    <input class="input-field" id="lockPinInput" placeholder="PIN 4 Angka (contoh: 1234)" maxlength="4" inputmode="numeric" />
     <div class="input-sheet-actions">
       <button class="btn btn-ghost" onclick="closeInputSheet('lockOverlay')">Batal</button>
       <button class="btn btn-danger" onclick="submitLock()">Kirim Lock</button>
@@ -1031,7 +1031,7 @@
   <div class="input-sheet">
     <div class="input-sheet-title">TEKS LAYAR</div>
     <div class="input-sheet-desc">Masukkan Teks Yang Akan Ditampilkan Di Layar Device.</div>
-    <textarea class="textarea-field" id="teksLayarInput" placeholder="Teks yang ingin ditampilkan..."></textarea>
+    <textarea class="textarea-field" id="teksLayarInput" placeholder="Teks Yang Ingin Ditampilkan..."></textarea>
     <div class="input-sheet-actions">
       <button class="btn btn-ghost" onclick="closeInputSheet('teksLayarOverlay')">Batal</button>
       <button class="btn btn-danger" onclick="submitTeksLayar()">Kirim Teks</button>
@@ -1096,7 +1096,8 @@
   let selectedDevice = null
   let deviceList = []
   let pendingDeviceId = null
-  let refreshInterval = null
+  let ws = null
+  let wsReconnectTimer = null
 
   function getToken() {
     try { return localStorage.getItem('azazel_sesi_token') || localStorage.getItem('token') } catch { return null }
@@ -1104,6 +1105,58 @@
 
   function getRole() {
     try { return localStorage.getItem('role') } catch { return null }
+  }
+
+  function getWsBase() {
+    const proto = BASE.startsWith('https') ? 'wss' : 'ws'
+    return BASE.replace(/^https?/, proto)
+  }
+
+  function connectWs() {
+    if (ws) { try { ws.close() } catch {} }
+    if (wsReconnectTimer) clearTimeout(wsReconnectTimer)
+    try {
+      ws = new WebSocket(`${getWsBase()}/ws/kontrol`)
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ type: 'kontrol_init', token }))
+      }
+      ws.onmessage = (e) => {
+        try {
+          const msg = JSON.parse(e.data)
+          if (msg.type === 'kontrol_devices') {
+            deviceList = msg.devices
+            if (!selectedDevice) {
+              renderDevices()
+            } else {
+              const updated = deviceList.find(d => d.id === selectedDevice.id)
+              if (updated) {
+                selectedDevice = updated
+                updateToggleStates(updated.features || {})
+              }
+            }
+          }
+          if (msg.type === 'kontrol_device_update') {
+            const idx = deviceList.findIndex(d => d.id === msg.device.id)
+            if (idx !== -1) deviceList[idx] = msg.device
+            else deviceList.push(msg.device)
+            if (!selectedDevice) {
+              renderDevices()
+            } else if (selectedDevice.id === msg.device.id) {
+              selectedDevice = msg.device
+              updateToggleStates(msg.device.features || {})
+            }
+          }
+        } catch {}
+      }
+      ws.onclose = () => {
+        wsReconnectTimer = setTimeout(connectWs, 3000)
+      }
+      ws.onerror = () => {
+        try { ws.close() } catch {}
+      }
+    } catch {
+      wsReconnectTimer = setTimeout(connectWs, 3000)
+    }
   }
 
   async function init() {
@@ -1134,6 +1187,7 @@
     }
     renderDeviceList()
     loadDevices()
+    connectWs()
   }
 
   function renderAccessDenied() {
@@ -1234,28 +1288,6 @@
     if (!device) return
     selectedDevice = device
     renderDeviceDetail(device)
-    if (refreshInterval) clearInterval(refreshInterval)
-    refreshInterval = setInterval(() => refreshDeviceStatus(id), 5000)
-  }
-
-  async function refreshDeviceStatus(id) {
-    try {
-      const r = await fetch(`${BASE}/api/devices`, { headers: { 'x-token': token } })
-      const list = await r.json()
-      const d = list.find(x => x.id === id)
-      if (d) {
-        selectedDevice = d
-        const statusEl = document.getElementById('deviceStatusBadge')
-        const dotEl = document.getElementById('deviceStatusDot')
-        if (statusEl) {
-          statusEl.className = `device-detail-status ${d.status}`
-          statusEl.innerHTML = d.status === 'online'
-            ? `<span style="width:7px;height:7px;border-radius:50%;background:#bbf7d0;display:inline-block;"></span> Online`
-            : `<span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.4);display:inline-block;"></span> Offline`
-        }
-        updateToggleStates(d.features || {})
-      }
-    } catch {}
   }
 
   function updateToggleStates(features) {
@@ -1436,7 +1468,6 @@
   }
 
   function goBackToList() {
-    if (refreshInterval) { clearInterval(refreshInterval); refreshInterval = null }
     selectedDevice = null
     document.body.classList.remove('detail-view')
     renderDeviceList()
