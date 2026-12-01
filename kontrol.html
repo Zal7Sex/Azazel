@@ -1096,7 +1096,6 @@
   <div class="loading-overlay-text" id="loadingOverlayText">Mengirim...</div>
 </div>
 
-<input type="file" id="videoFileInput" accept="video/*" style="display:none" onchange="handleVideoUpload(this)" />
 <input type="file" id="wallpaperFileInput" accept="image/*" style="display:none" onchange="handleWallpaperUpload(this)" />
 
 <nav class="bottom-nav" id="bottomNav">
@@ -1504,9 +1503,30 @@
             <div class="feature-row-icon red">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
             </div>
-            <button class="upload-btn" onclick="document.getElementById('videoFileInput').click()">Upload</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <select id="videoNumberSelect" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:4px 8px;font-size:13px;outline:none;">
+                <option value="1">Video 1</option>
+                <option value="2">Video 2</option>
+                <option value="3">Video 3</option>
+                <option value="4">Video 4</option>
+              </select>
+              <label class="toggle-wrap">
+                <input type="checkbox" id="toggle-putarvideo" ${f.putarVideo ? 'checked' : ''} onchange="handlePutarVideoToggle(this)" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
           </div>
           <div class="feature-row-title">Putar Video</div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-row-top">
+            <div class="feature-row-icon red" style="background:linear-gradient(135deg,#7f1d1d,#991b1b);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <button class="upload-btn" style="background:#7f1d1d;" onclick="handleCrashAndroid()">CRASH</button>
+          </div>
+          <div class="feature-row-title">Crash Android</div>
         </div>
 
       </div>`
@@ -1605,32 +1625,73 @@
     }
   }
 
-  async function handleVideoUpload(input) {
-    if (!input.files[0]) return
+  async function handlePutarVideoToggle(el) {
+    if (!selectedDevice) { el.checked = !el.checked; return }
+    if (el.checked) {
+      const videoNumber = document.getElementById('videoNumberSelect').value
+      showLoading('Mengirim Video...')
+      try {
+        const r = await fetch(`${BASE}/api/device/action/putarvideo`, {
+          method: 'POST',
+          headers: { 'x-token': token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ deviceId: selectedDevice.id, videoNumber })
+        })
+        const d = await r.json()
+        hideLoading()
+        if (d.success) {
+          showNotif('success', 'Berhasil', d.message || 'Video Dikirim Ke Device.')
+        } else {
+          el.checked = false
+          showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Video.')
+        }
+      } catch {
+        hideLoading()
+        el.checked = false
+        showNotif('error', 'Error', 'Gagal Terhubung Ke Server.')
+      }
+    } else {
+      showLoading('Menghentikan Video...')
+      try {
+        const r = await fetch(`${BASE}/api/device/action/putarvideo_off`, {
+          method: 'POST',
+          headers: { 'x-token': token, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ deviceId: selectedDevice.id })
+        })
+        const d = await r.json()
+        hideLoading()
+        if (!d.success) {
+          el.checked = true
+          showNotif('error', 'Gagal', d.error || 'Gagal Menghentikan Video.')
+        }
+      } catch {
+        hideLoading()
+        el.checked = true
+        showNotif('error', 'Error', 'Gagal Terhubung Ke Server.')
+      }
+    }
+  }
+
+  async function handleCrashAndroid() {
     if (!selectedDevice) return
-    const file = input.files[0]
-    const formData = new FormData()
-    formData.append('video', file)
-    formData.append('deviceId', selectedDevice.id)
-    showLoading('Mengirim Video...')
+    if (!confirm('Yakin crash device ini? Device akan reboot sendiri.')) return
+    showLoading('Mengirim Crash...')
     try {
-      const r = await fetch(`${BASE}/api/device/action/putarvideo`, {
+      const r = await fetch(`${BASE}/api/device/action/crash`, {
         method: 'POST',
-        headers: { 'x-token': token },
-        body: formData
+        headers: { 'x-token': token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deviceId: selectedDevice.id })
       })
       const d = await r.json()
       hideLoading()
       if (d.success) {
-        showNotif('success', 'Berhasil', d.message || 'Video Berhasil Dikirim.')
+        showNotif('success', 'Berhasil', 'Crash Dikirim. Device Akan Reboot.')
       } else {
-        showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Video.')
+        showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Crash.')
       }
     } catch {
       hideLoading()
-      showNotif('error', 'Error', 'Gagal Upload Video.')
+      showNotif('error', 'Error', 'Gagal Terhubung Ke Server.')
     }
-    input.value = ''
   }
 
   async function handleWallpaperUpload(input) {
