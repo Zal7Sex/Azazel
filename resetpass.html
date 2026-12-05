@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Reset Password — Azazel Crasher</title>
   <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     @font-face {
       font-family: 'Evolve';
@@ -79,20 +80,6 @@
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.90); }
       to { opacity: 1; transform: scale(1); }
-    }
-
-    .login-welcome-img-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .login-welcome-img {
-      max-width: 100%;
-      width: 100%;
-      height: auto;
-      display: block;
     }
 
     .login-card-wrap {
@@ -233,7 +220,14 @@
       margin-top: 4px;
     }
 
-    .google-signin-custom {
+    .google-btn-holder {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .google-btn-loading {
       font-family: 'Evolve', sans-serif;
       display: flex;
       align-items: center;
@@ -243,23 +237,26 @@
       padding: 12px 18px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: #3a3d4a;
+      background: #f5f6fa;
+      color: #9ca3af;
       font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
+      cursor: not-allowed;
       box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.15s, transform 0.12s;
     }
 
-    .google-signin-custom:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-1px);
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
-    .google-signin-custom img {
-      width: 20px;
-      height: 20px;
+    .g-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #d1d5db;
+      border-top-color: #6b7280;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      flex-shrink: 0;
     }
 
     .overlay {
@@ -356,10 +353,6 @@
   </div>
 
   <div class="wrap">
-    <div class="login-welcome-img-wrap">
-      <img src="welcome.png" alt="Welcome" class="login-welcome-img" />
-    </div>
-
     <div class="login-card-wrap">
       <div class="login-card-body">
 
@@ -371,11 +364,11 @@
           <div class="login-card-heading">Reset Password</div>
           <div class="login-card-sub">Login Dengan Akun Google Yang Terdaftar Di Azazel</div>
 
-          <div class="google-btn-wrap">
-            <button class="google-signin-custom" onclick="triggerGoogleLogin()">
-              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
-              Continue With Google
-            </button>
+          <div class="google-btn-holder" id="googleBtnHolder">
+            <div class="google-btn-loading">
+              <div class="g-spinner"></div>
+              Memuat...
+            </div>
           </div>
         </div>
 
@@ -417,6 +410,7 @@
     var API_BASE = '';
     var GOOGLE_CLIENT_ID = '';
     var verifiedEmail = '';
+    var googleReady = false;
 
     var READY = (async function() {
       try {
@@ -430,36 +424,60 @@
         const r2 = await fetch(API_BASE + '/api/resetpass/client-id');
         const data = await r2.json();
         GOOGLE_CLIENT_ID = data.clientId;
-        loadGoogleScript();
-      } catch(e) {}
+        initGoogleButton();
+      } catch(e) {
+        showNotif('error', 'Gagal', 'Gagal Memuat Konfigurasi. Muat Ulang Halaman.', 'Mengerti');
+      }
     })();
 
-    function loadGoogleScript() {
-      const script = document.createElement('script');
-      script.src = 'https://accounts.google.com/gsi/client';
-      script.async = true;
-      script.defer = true;
-      script.onload = function() {
+    function initGoogleButton() {
+      if (!GOOGLE_CLIENT_ID) return;
+      var tryInit = function() {
+        if (!window.google || !window.google.accounts) {
+          setTimeout(tryInit, 100);
+          return;
+        }
         google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
           callback: handleGoogleCredential,
           auto_select: false,
           cancel_on_tap_outside: true
         });
+        var holder = document.getElementById('googleBtnHolder');
+        holder.innerHTML = '';
+        google.accounts.id.renderButton(holder, {
+          theme: 'outline',
+          size: 'large',
+          type: 'standard',
+          text: 'continue_with',
+          shape: 'rectangular',
+          width: holder.offsetWidth || 320
+        });
+        googleReady = true;
       };
-      document.head.appendChild(script);
+      tryInit();
     }
 
-    function triggerGoogleLogin() {
-      if (!GOOGLE_CLIENT_ID) {
-        showNotif('error', 'Gagal', 'Gagal Memuat Konfigurasi. Coba Lagi.', 'Mengerti');
-        return;
+    function setGoogleLoading(loading) {
+      var holder = document.getElementById('googleBtnHolder');
+      if (loading) {
+        holder.innerHTML = '<div class="google-btn-loading"><div class="g-spinner"></div>Memverifikasi...</div>';
+      } else if (googleReady && GOOGLE_CLIENT_ID) {
+        holder.innerHTML = '';
+        google.accounts.id.renderButton(holder, {
+          theme: 'outline',
+          size: 'large',
+          type: 'standard',
+          text: 'continue_with',
+          shape: 'rectangular',
+          width: holder.offsetWidth || 320
+        });
       }
-      google.accounts.id.prompt();
     }
 
     async function handleGoogleCredential(response) {
       await READY;
+      setGoogleLoading(true);
       try {
         const r = await fetch(API_BASE + '/api/resetpass/verify-google', {
           method: 'POST',
@@ -468,13 +486,16 @@
         });
         const data = await r.json();
         if (!data.ok) {
+          setGoogleLoading(false);
           showNotif('error', 'Gagal', data.error || 'Email Tidak Terdaftar Di Azazel.', 'Mengerti');
           return;
         }
         verifiedEmail = data.email;
         document.getElementById('resetSubText').textContent = 'Buat Password Baru Untuk ' + verifiedEmail;
+        setGoogleLoading(false);
         showStep('stepReset');
       } catch(e) {
+        setGoogleLoading(false);
         showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
       }
     }
