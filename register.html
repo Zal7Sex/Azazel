@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Register — Azazel Crasher</title>
+  <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    @font-face {
+      font-family: 'Evolve';
+      src: url('Evolve.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --white: #ffffff;
+      --bg: #eceef2;
+      --surface: #f4f5f8;
+      --border: rgba(255,255,255,0.75);
+      --border-dark: rgba(180,185,200,0.45);
+      --text-primary: #1a1d2e;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --accent: #2563eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 40px rgba(140,145,165,0.22), 0 2px 12px rgba(100,105,130,0.12);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    button, a, input {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    button {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.94); opacity: 0.85; }
+
+    body {
+      font-family: 'Evolve', sans-serif;
+      background: linear-gradient(135deg, #d8dae0 0%, #e8eaef 35%, #d0d3db 65%, #dddfe5 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(200,205,215,0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 10%, rgba(255,255,255,0.3) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.90); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card-wrap {
+      width: 100%;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.88) 0%,
+        rgba(240,242,248,0.80) 40%,
+        rgba(220,224,235,0.75) 70%,
+        rgba(245,246,250,0.85) 100%
+      );
+      border-radius: 24px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 1px 0 0 rgba(255,255,255,0.70),
+        inset 0 -1px 0 rgba(140,145,160,0.18),
+        0 8px 40px rgba(140,145,165,0.28),
+        0 2px 10px rgba(100,105,130,0.12);
+      border: 1px solid rgba(255,255,255,0.80);
+      backdrop-filter: blur(20px) saturate(1.8);
+      -webkit-backdrop-filter: blur(20px) saturate(1.8);
+      overflow: hidden;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .card-header {
+      padding: 24px 24px 0;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.95) 0%,
+        rgba(215,220,230,0.80) 50%,
+        rgba(255,255,255,0.90) 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 4px 14px rgba(140,145,165,0.30),
+        0 1px 4px rgba(100,105,120,0.15);
+      border: 1px solid rgba(255,255,255,0.90);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .card-body {
+      padding: 20px 24px 28px;
+    }
+
+    .card-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(160,165,180,0.35), transparent);
+    }
+
+    .divider-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .footer-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-link a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-link a:hover { color: var(--accent); }
+
+    .google-btn-holder {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .google-btn-loading {
+      font-family: 'Evolve', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(200,205,215,0.5);
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.75) 0%,
+        rgba(230,232,240,0.60) 100%
+      );
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: not-allowed;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .g-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(180,185,200,0.4);
+      border-top-color: rgba(100,105,130,0.6);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,22,30,0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+
+    .notif-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.95) 0%,
+        rgba(240,242,248,0.90) 50%,
+        rgba(248,249,252,0.92) 100%
+      );
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.90);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 20px 60px rgba(100,105,130,0.25),
+        0 4px 16px rgba(80,85,110,0.12);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      padding: 28px 24px 24px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .notif-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .notif-icon-wrap.success { background: var(--success); }
+    .notif-icon-wrap.error   { background: var(--danger); }
+    .notif-icon-wrap.info    { background: var(--accent); }
+    .notif-icon-wrap.password {
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,225,0.75) 50%,
+        rgba(220,225,235,0.85) 100%
+      );
+      border: 1px solid rgba(255,255,255,0.90);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 4px 14px rgba(140,145,165,0.28);
+    }
+
+    .notif-title {
+      font-family: 'Evolve', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.7);
+    }
+
+    .notif-message {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .notif-btn {
+      font-family: 'Evolve', sans-serif;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .notif-btn:hover { opacity: 0.88; }
+    .notif-btn.success { background: var(--success); }
+    .notif-btn.error   { background: var(--danger); }
+    .notif-btn.info    { background: var(--accent); }
+    .notif-btn.chrome {
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,225,0.75) 25%,
+        rgba(185,190,205,0.85) 50%,
+        rgba(220,225,235,0.70) 75%,
+        rgba(255,255,255,0.88) 100%
+      );
+      color: #3a3d4a;
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.80),
+        inset 0 -1px 0 rgba(140,145,160,0.25),
+        0 4px 16px rgba(140,145,165,0.35),
+        0 1px 4px rgba(100,105,120,0.20);
+      backdrop-filter: blur(12px) saturate(1.6);
+      -webkit-backdrop-filter: blur(12px) saturate(1.6);
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .pwd-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,22,30,0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .pwd-overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+
+    .pwd-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.95) 0%,
+        rgba(240,242,248,0.90) 50%,
+        rgba(248,249,252,0.92) 100%
+      );
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.90);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 20px 60px rgba(100,105,130,0.25),
+        0 4px 16px rgba(80,85,110,0.12);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      padding: 28px 24px 24px;
+      width: 100%;
+      max-width: 360px;
+      animation: popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .pwd-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.7);
+    }
+
+    .pwd-card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .input-pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-pwd-wrap input {
+      padding-right: 42px;
+    }
+
+    input {
+      font-family: 'Evolve', sans-serif;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(200,205,215,0.55);
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.80) 0%,
+        rgba(235,237,245,0.65) 100%
+      );
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input::placeholder { color: var(--text-muted); }
+
+    input:focus {
+      border-color: rgba(180,185,200,0.90);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        0 0 0 3px rgba(200,205,215,0.35),
+        0 2px 8px rgba(140,145,165,0.20);
+      background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(235,237,245,0.80) 100%);
+    }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      transition: color 0.15s;
+      touch-action: manipulation;
+    }
+
+    .pwd-toggle:active { transform: none; opacity: 1; }
+    .pwd-toggle:hover { color: var(--text-secondary); }
+
+    .pwd-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      font-family: 'Evolve', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-chrome {
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,225,0.75) 25%,
+        rgba(185,190,205,0.85) 50%,
+        rgba(220,225,235,0.70) 75%,
+        rgba(255,255,255,0.88) 100%
+      );
+      color: #3a3d4a;
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.80),
+        inset 0 -1px 0 rgba(140,145,160,0.25),
+        0 4px 16px rgba(140,145,165,0.35),
+        0 1px 4px rgba(100,105,120,0.20);
+      backdrop-filter: blur(12px) saturate(1.6);
+      -webkit-backdrop-filter: blur(12px) saturate(1.6);
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+      transition: opacity 0.15s, transform 0.12s;
+    }
+
+    .btn-chrome:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1.5px solid rgba(180,185,200,0.4);
+      transition: opacity 0.15s;
+    }
+
+    .btn-ghost:hover { opacity: 0.75; }
+
+    .char-counter {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .char-counter.warn { color: #f59e0b; }
+    .char-counter.max  { color: var(--danger); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="overlay" class="overlay">
+    <div class="notif-card">
+      <div class="notif-icon-wrap" id="notifIconWrap">
+        <span id="notifIcon"></span>
+      </div>
+      <div class="notif-title" id="notifTitle"></div>
+      <div class="notif-message" id="notifMessage"></div>
+      <button class="notif-btn" id="notifBtn"></button>
+    </div>
+  </div>
+
+  <div id="pwdOverlay" class="pwd-overlay">
+    <div class="pwd-card">
+      <div class="pwd-card-title">Buat Password</div>
+      <div class="pwd-card-sub" id="pwdCardSub">Buat Password Untuk Akun Kamu</div>
+
+      <div class="field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Password
+        </label>
+        <div class="input-pwd-wrap">
+          <input type="password" id="pwdInput" placeholder="Minimal 1 karakter..." maxlength="10">
+          <button type="button" class="pwd-toggle" onclick="togglePwd('pwdInput', this)" tabindex="-1">
+            <svg class="eye-show" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-hide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="char-counter" id="charCounter">0 / 10</div>
+        <div class="pwd-hint">Minimal 1, maksimal 10 karakter</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="closePwdOverlay()">Batal</button>
+        <button class="btn btn-chrome" onclick="submitRegister()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Daftar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="card-wrap">
+      <div class="card-header">
+        <div class="logo-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4a4d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="card-heading">Buat Akun</div>
+        <div class="card-sub">Daftar Dengan Akun Google Kamu</div>
+      </div>
+
+      <div class="card-body">
+        <div class="google-btn-holder" id="googleBtnHolder">
+          <div class="google-btn-loading">
+            <div class="g-spinner"></div>
+            Memuat...
+          </div>
+        </div>
+
+        <div class="footer-link">
+          Sudah Punya Akun?
+          <a href="index.html">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API_BASE = '';
+    var GOOGLE_CLIENT_ID = '';
+    var googleReady = false;
+    var pendingEmail = '';
+    var pendingName = '';
+
+    var READY = (async function() {
+      try {
+        const r = await fetch('https://raw.githubusercontent.com/Zal7Sex/Azazel/main/cf.txt');
+        const text = await r.text();
+        API_BASE = text.trim().replace(/\/+$/, '');
+      } catch(e) {
+        API_BASE = '';
+      }
+      try {
+        const r2 = await fetch(API_BASE + '/api/register/client-id');
+        const data = await r2.json();
+        GOOGLE_CLIENT_ID = data.clientId;
+        initGoogleButton();
+      } catch(e) {
+        showNotif('error', 'Gagal', 'Gagal Memuat Konfigurasi. Muat Ulang Halaman.', 'Mengerti');
+      }
+    })();
+
+    function initGoogleButton() {
+      if (!GOOGLE_CLIENT_ID) return;
+      var tryInit = function() {
+        if (!window.google || !window.google.accounts) {
+          setTimeout(tryInit, 100);
+          return;
+        }
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential,
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+        var holder = document.getElementById('googleBtnHolder');
+        holder.innerHTML = '';
+        google.accounts.id.renderButton(holder, {
+          theme: 'outline',
+          size: 'large',
+          type: 'standard',
+          text: 'continue_with',
+          shape: 'rectangular',
+          width: holder.offsetWidth || 320
+        });
+        googleReady = true;
+      };
+      tryInit();
+    }
+
+    function setGoogleLoading(loading) {
+      var holder = document.getElementById('googleBtnHolder');
+      if (loading) {
+        holder.innerHTML = '<div class="google-btn-loading"><div class="g-spinner"></div>Memverifikasi...</div>';
+      } else if (googleReady && GOOGLE_CLIENT_ID) {
+        holder.innerHTML = '';
+        google.accounts.id.renderButton(holder, {
+          theme: 'outline',
+          size: 'large',
+          type: 'standard',
+          text: 'continue_with',
+          shape: 'rectangular',
+          width: holder.offsetWidth || 320
+        });
+      }
+    }
+
+    async function handleGoogleCredential(response) {
+      await READY;
+      setGoogleLoading(true);
+      try {
+        const r = await fetch(API_BASE + '/api/register/verify-google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credential: response.credential })
+        });
+        const data = await r.json();
+        if (!data.ok) {
+          setGoogleLoading(false);
+          showNotif('error', 'Gagal', data.error || 'Gagal Memverifikasi Akun Google.', 'Mengerti');
+          return;
+        }
+        pendingEmail = data.email;
+        pendingName = data.name || data.email;
+        setGoogleLoading(false);
+        document.getElementById('pwdCardSub').textContent = 'Buat Password Untuk ' + pendingEmail;
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('charCounter').textContent = '0 / 10';
+        document.getElementById('charCounter').className = 'char-counter';
+        document.getElementById('pwdOverlay').classList.add('show');
+        setTimeout(function() { document.getElementById('pwdInput').focus(); }, 150);
+      } catch(e) {
+        setGoogleLoading(false);
+        showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
+      }
+    }
+
+    function closePwdOverlay() {
+      document.getElementById('pwdOverlay').classList.remove('show');
+      pendingEmail = '';
+      pendingName = '';
+    }
+
+    async function submitRegister() {
+      await READY;
+      var password = document.getElementById('pwdInput').value;
+      if (!password || password.length < 1) {
+        showNotif('error', 'Password Kosong', 'Masukkan Password Minimal 1 Karakter.', 'Mengerti');
+        return;
+      }
+      if (password.length > 10) {
+        showNotif('error', 'Password Terlalu Panjang', 'Password Maksimal 10 Karakter.', 'Mengerti');
+        return;
+      }
+      var btn = document.querySelector('#pwdOverlay .btn-chrome');
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+      try {
+        const r = await fetch(API_BASE + '/api/register/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: pendingEmail, password: password })
+        });
+        const data = await r.json();
+        btn.disabled = false;
+        btn.style.opacity = '';
+        if (!data.ok) {
+          document.getElementById('pwdOverlay').classList.remove('show');
+          showNotif('error', 'Gagal', data.error || 'Gagal Membuat Akun.', 'Mengerti');
+          return;
+        }
+        document.getElementById('pwdOverlay').classList.remove('show');
+        localStorage.setItem('azazel_sesi_token', data.token);
+        localStorage.setItem('role', data.role);
+        showNotif('success', 'Berhasil!', 'Akun Kamu Berhasil Dibuat. Selamat Datang Di Azazel!', 'Lanjutkan', function() {
+          window.location.href = 'coffee.html';
+        });
+      } catch(e) {
+        btn.disabled = false;
+        btn.style.opacity = '';
+        document.getElementById('pwdOverlay').classList.remove('show');
+        showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
+      }
+    }
+
+    function showNotif(type, title, message, btnText, onClose) {
+      var overlay = document.getElementById('overlay');
+      var wrap = document.getElementById('notifIconWrap');
+      var icon = document.getElementById('notifIcon');
+      var titleEl = document.getElementById('notifTitle');
+      var msgEl = document.getElementById('notifMessage');
+      var btn = document.getElementById('notifBtn');
+
+      var icons = {
+        success: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        error: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+        info: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+      };
+
+      wrap.className = 'notif-icon-wrap ' + type;
+      icon.innerHTML = icons[type] || icons.info;
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      btn.className = 'notif-btn ' + type;
+      btn.textContent = btnText || 'Mengerti';
+      btn.onclick = function() {
+        overlay.classList.remove('show');
+        if (typeof onClose === 'function') onClose();
+      };
+
+      overlay.classList.add('show');
+    }
+
+    function togglePwd(inputId, btn) {
+      var input = document.getElementById(inputId);
+      var isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.querySelector('.eye-show').style.display = isHidden ? 'none' : '';
+      btn.querySelector('.eye-hide').style.display = isHidden ? '' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var pwdInput = document.getElementById('pwdInput');
+      pwdInput.addEventListener('input', function() {
+        var len = this.value.length;
+        var counter = document.getElementById('charCounter');
+        counter.textContent = len + ' / 10';
+        counter.className = 'char-counter';
+        if (len >= 10) counter.className = 'char-counter max';
+        else if (len >= 8) counter.className = 'char-counter warn';
+      });
+      pwdInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') submitRegister();
+      });
+    });
+
+    document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function(e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function(e) { e.preventDefault(); });
+
+    var lastTouchEnd = 0;
+    document.addEventListener('touchend', function(e) {
+      var now = Date.now();
+      if (now - lastTouchEnd <= 300) { e.preventDefault(); }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    document.addEventListener('touchmove', function(e) {
+      if (e.touches.length > 1) { e.preventDefault(); }
+    }, { passive: false });
+
+    document.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) { e.preventDefault(); }
+    }, { passive: false });
+  </script>
+</body>
+</html>
