@@ -13,13 +13,6 @@
       font-style: normal;
     }
 
-    @font-face {
-      font-family: 'Eternal';
-      src: url('Eternal.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-
     :root {
       --white: #ffffff;
       --bg: #f5f6fa;
@@ -48,7 +41,23 @@
 
     button, a, input, select {
       -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
       outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    button {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:not(.btn-click):not(.nav-click):not(.menu-click):active {
+      transform: scale(0.94);
+      opacity: 0.85;
     }
 
     button:focus-visible {
@@ -100,6 +109,14 @@
       padding: 24px 24px 24px;
     }
 
+    #loginPage.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 48px);
+    }
+
     .page {
       display: none;
       width: 100%;
@@ -142,7 +159,7 @@
     }
 
     .card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 17px;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -159,7 +176,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 13px;
       color: var(--text-secondary);
       background: none;
@@ -251,11 +268,19 @@
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
       -webkit-appearance: none;
+      appearance: none;
     }
     input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
-      background: var(--white);
+      border-color: rgba(180,185,200,0.90);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        0 0 0 3px rgba(200,205,215,0.35),
+        0 2px 8px rgba(140,145,165,0.20);
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.98) 0%,
+        rgba(230,232,240,0.80) 100%
+      );
     }
     input::placeholder { color: var(--text-muted); }
 
@@ -286,9 +311,25 @@
     .btn:hover { opacity: 0.88; transform: translateY(-1px); }
 
     .btn-primary {
-      background: var(--accent);
-      color: var(--white);
-      box-shadow: 0 2px 8px rgba(37,99,235,0.18);
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,225,0.75) 25%,
+        rgba(185,190,205,0.85) 50%,
+        rgba(220,225,235,0.70) 75%,
+        rgba(255,255,255,0.88) 100%
+      );
+      color: #3a3d4a;
+      border: 1px solid rgba(255,255,255,0.95) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.80),
+        inset 0 -1px 0 rgba(140,145,160,0.25),
+        0 4px 16px rgba(140,145,165,0.35),
+        0 1px 4px rgba(100,105,120,0.20);
+      backdrop-filter: blur(12px) saturate(1.6);
+      -webkit-backdrop-filter: blur(12px) saturate(1.6);
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
     }
     .btn-danger {
       background: var(--danger);
@@ -350,7 +391,7 @@
     }
 
     .menu-item-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 14px;
       font-weight: 600;
       color: var(--text-primary);
@@ -533,7 +574,7 @@
     .notif-icon-wrap.error   { background: var(--danger); }
 
     .notif-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
@@ -612,11 +653,33 @@
     .contact-btn.telegram { background: #229ED9; }
 
     #loginPage {
-      background: #f7f8fc;
-      border-radius: var(--radius);
-      overflow: hidden;
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
+    }
+
+    .login-welcome-img-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .login-welcome-img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .login-card-wrap {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
       box-shadow: var(--shadow-lg);
       border: 1px solid var(--border);
+      overflow: hidden;
     }
 
     .login-banner-wrap {
@@ -645,7 +708,7 @@
     }
 
     .login-banner-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 28px;
       font-weight: 700;
       color: #ffffff;
@@ -656,9 +719,8 @@
     }
 
     .login-card-body {
-      background: #ffffff;
+      background: transparent;
       padding: 28px 24px 30px;
-      border-top: none;
     }
 
     .login-card-heading {
@@ -667,12 +729,77 @@
       color: var(--text-primary);
       margin-bottom: 4px;
       letter-spacing: -0.01em;
+      text-align: center;
     }
 
     .login-card-sub {
       font-size: 12.5px;
       color: var(--text-muted);
       margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .login-remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      margin-bottom: 2px;
+    }
+
+    .login-remember-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .login-remember-check {
+      display: none;
+    }
+
+    .login-remember-custom {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .login-remember-check:checked + .login-remember-custom {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .login-remember-check:checked + .login-remember-custom::after {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 7px;
+      border: 2px solid #fff;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg) translateY(-1px);
+    }
+
+    .login-forgot-link {
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+
+    .login-forgot-link:hover {
+      opacity: 0.75;
     }
 
     .login-divider {
@@ -695,37 +822,46 @@
       letter-spacing: 0.04em;
     }
 
-    .btn-google {
+    .btn-register {
+      font-family: 'Evolve', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
-      padding: 11px 18px;
+      padding: 12px 18px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid #e0e0e0;
-      background: #ffffff;
-      color: #1a1a1a;
+      border: none;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      text-decoration: none;
       letter-spacing: 0.01em;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,225,0.75) 25%,
+        rgba(185,190,205,0.85) 50%,
+        rgba(220,225,235,0.70) 75%,
+        rgba(255,255,255,0.88) 100%
+      );
+      color: #3a3d4a;
+      border: 1px solid rgba(255,255,255,0.95) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.80),
+        inset 0 -1px 0 rgba(140,145,160,0.25),
+        0 4px 16px rgba(140,145,165,0.35),
+        0 1px 4px rgba(100,105,120,0.20);
+      backdrop-filter: blur(12px) saturate(1.6);
+      -webkit-backdrop-filter: blur(12px) saturate(1.6);
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+      transition: opacity 0.15s, transform 0.12s;
     }
 
-    .btn-google:hover {
-      background: #f8f9ff;
-      border-color: #c5c8d6;
-      box-shadow: 0 2px 8px rgba(37,99,235,0.10);
-    }
-
-    .btn-google:active {
-      background: #f0f2ff;
-    }
-
-    .btn-google svg {
-      flex-shrink: 0;
+    .btn-register:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
     }
 
     .bottom-nav {
@@ -904,7 +1040,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 22px;
       color: #ffffff;
       text-shadow: 0 2px 10px rgba(0,0,0,0.5);
@@ -933,7 +1069,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 22px;
       color: #ffffff;
       text-shadow: 0 2px 10px rgba(0,0,0,0.5);
@@ -1003,7 +1139,7 @@
     }
 
     .music-shortcut-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: #ffffff;
@@ -1121,7 +1257,7 @@
     }
 
     .page-banner-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 17px;
       font-weight: 700;
       color: #ffffff;
@@ -1231,7 +1367,7 @@
       left: 0;
       right: 0;
       text-align: center;
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 18px;
       color: #ffffff;
       text-shadow: 0 2px 10px rgba(0,0,0,0.6);
@@ -1328,7 +1464,7 @@
     }
 
     .device-control-card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 17px;
       font-weight: 700;
       color: #ffffff;
@@ -1423,7 +1559,7 @@
     }
 
     .channel-card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: #ffffff;
@@ -1488,7 +1624,7 @@
     }
 
     .action-card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 13px;
       font-weight: 700;
       color: #ffffff;
@@ -1557,8 +1693,12 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    .role-badge.free { background: #f3f4f6; color: #6b7280; }
+    .role-badge.member { background: #f3f4f6; color: #6b7280; }
     .role-badge.vip { background: linear-gradient(90deg, #fbbf24, #f59e0b); color: #fff; }
+    .role-badge.elite { background: linear-gradient(90deg, #06b6d4, #0891b2); color: #fff; }
+    .role-badge.exclusive { background: linear-gradient(90deg, #ec4899, #db2777); color: #fff; }
+    .role-badge.reseller { background: linear-gradient(90deg, #10b981, #059669); color: #fff; }
+    .role-badge.supreme { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
     .role-badge.owner { background: linear-gradient(90deg, #7c3aed, #6d28d9); color: #fff; }
 
     .user-info-row {
@@ -1717,7 +1857,7 @@
     }
 
     .spf-logo-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 20px;
       font-weight: 700;
       color: var(--text-primary);
@@ -1781,7 +1921,7 @@
     }
 
     .spf-track-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 13px;
       font-weight: 600;
       color: var(--text-primary);
@@ -1853,7 +1993,7 @@
     }
 
     .spf-player-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 17px;
       font-weight: 700;
       color: var(--text-primary);
@@ -2304,7 +2444,7 @@
     }
 
     .bug-card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: #ffffff;
@@ -2406,7 +2546,7 @@
     }
 
     .sender-type-label {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 17px;
       font-weight: 700;
       color: #ffffff;
@@ -2497,7 +2637,7 @@
     .support-card-header-text { flex: 1; }
 
     .support-card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: #fff;
@@ -2704,7 +2844,7 @@
   }
 
   .global-chat-card-title {
-    font-family: 'Eternal', sans-serif;
+    font-family: 'Evolve', sans-serif;
     font-size: 17px;
     font-weight: 700;
     color: #ffffff;
@@ -2848,7 +2988,7 @@
   }
 
   .gc-header-title {
-    font-family: 'Eternal', sans-serif;
+    font-family: 'Evolve', sans-serif;
     font-size: 15px;
     font-weight: 700;
     color: #ffffff;
@@ -3265,7 +3405,6 @@
     animation: gcSwipeLeft 0.3s cubic-bezier(0.34,1.56,0.64,1);
   }
   </style>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script>
     var API_BASE = '';
     var API_BASE_READY = (async function() {
@@ -3366,7 +3505,7 @@
         <button class="header-btn logout" onclick="logout()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
-        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur Profile Sedang Dalam Pengembangan. Nantikan Update Selanjutnya!','Mengerti')">
+        <button class="header-btn" onclick="window.location.href='profile.html'">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
       </div>
@@ -3376,46 +3515,27 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span id="bellBadge" style="display:none;position:absolute;top:5px;right:5px;min-width:16px;height:16px;border-radius:999px;background:#dc2626;border:1.5px solid #fff;font-size:9px;font-weight:700;color:#fff;display:none;align-items:center;justify-content:center;padding:0 3px;line-height:1;font-family:'Evolve',sans-serif;"></span>
         </button>
-        <button class="header-btn" onclick="showNotif('info','Fitur Belum Tersedia','Fitur tools Sedang Dalam Pengembangan. Nantikan Update Selanjutnya!','Mengerti')">
+        <button class="header-btn" onclick="window.location.href='tools.html'">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
         </button>
       </div>
     </div>
 
     <div class="page" id="loginPage">
-      <div class="login-banner-wrap">
-        <img src="login.jpg" alt="Azazel Crasher" />
-        <div class="login-banner-overlay">
-          <div class="login-banner-title">Azazel Crasher</div>
-        </div>
+      <div class="login-welcome-img-wrap">
+        <img src="welcome.png" alt="Welcome" class="login-welcome-img" />
       </div>
-
+      <div class="login-card-wrap">
       <div class="login-card-body">
-        <div class="login-card-heading">Welcome Back</div>
+        <div class="login-card-heading">Selamat Datang</div>
         <div class="login-card-sub">Masuk Ke Akun Kamu Untuk Melanjutkan</div>
-
-        <button class="btn-google" onclick="handleGoogleLogin()">
-          <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
-            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-          </svg>
-          Login With Google
-        </button>
-
-        <div class="login-divider">
-          <div class="login-divider-line"></div>
-          <div class="login-divider-text">Atau Masuk Dengan Username</div>
-          <div class="login-divider-line"></div>
-        </div>
 
         <div class="field">
           <label>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             Username
           </label>
-          <input type="text" id="usernameInput" placeholder="Masukkan Username..." onkeydown="if(event.key==='Enter')document.getElementById('passwordInput').focus()">
+          <input type="text" id="usernameInput" placeholder="Masukkan Username...">
         </div>
 
         <div class="field">
@@ -3423,13 +3543,35 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             Password
           </label>
-          <input type="password" id="passwordInput" placeholder="Masukkan Password..." onkeydown="if(event.key==='Enter')handleLogin()">
+          <input type="password" id="passwordInput" placeholder="Masukkan Password...">
         </div>
 
         <button class="btn btn-primary" onclick="handleLogin()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-          Login With Username
+          Sign In
         </button>
+
+        <div class="login-remember-row">
+          <label class="login-remember-label">
+            <input type="checkbox" id="rememberMe" class="login-remember-check">
+            <span class="login-remember-custom"></span>
+            Ingat Saya
+          </label>
+          <a href="resetpass.html" class="login-forgot-link">Lupa Password?</a>
+        </div>
+
+        <div class="login-divider">
+          <div class="login-divider-line"></div>
+          <div class="login-divider-text">Atau Jika Belum Punya Akun</div>
+          <div class="login-divider-line"></div>
+        </div>
+
+        <a href="register.html" class="btn-register">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Buat Akun
+        </a>
+
+      </div>
       </div>
 
     </div>
@@ -3487,7 +3629,7 @@
             </div>
           </div>
         </div>
-        <div class="profile-video-welcome">Welcome To Azazel System</div>
+
       </div>
       </div>
       
@@ -3746,7 +3888,7 @@
           <span class="spf-search-icon">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input class="spf-search-input" id="spfQuery" type="text" placeholder="Cari Judul Lagu..." onkeydown="if(event.key==='Enter')spfSearch()">
+          <input class="spf-search-input" id="spfQuery" type="text" placeholder="Cari Judul Lagu...">
         </div>
         <button class="spf-search-btn" onclick="spfSearch()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -3768,7 +3910,7 @@
         <div class="spf-player-artist" id="spfPlayerArtist">—</div>
 
         <div class="spf-progress-wrap">
-          <div class="spf-progress-track" id="spfProgressTrack" onclick="spfSeek(event)">
+          <div class="spf-progress-track" id="spfProgressTrack">
             <div class="spf-progress-fill" id="spfProgressFill"></div>
           </div>
           <div class="spf-progress-times">
@@ -3873,14 +4015,14 @@
 
   <script>
     let currentUser = "";
-    let currentRole = "free";
+    let currentRole = "member";
     let currentToken = "";
 
     function getSesiToken() {
       try { return localStorage.getItem("azazel_sesi_token") || ""; } catch { return ""; }
     }
 
-    function setSesiToken(token) {
+    function setSesiToken(/** @type {string} */ token) {
       try { localStorage.setItem("azazel_sesi_token", token); } catch {}
     }
 
@@ -3920,7 +4062,7 @@
       checkSesiAwal();
     });
 
-    function addClickAnim(el, cls) {
+    function addClickAnim(/** @type {Element} */ el, /** @type {string} */ cls) {
       el.classList.remove(cls);
       void el.offsetWidth;
       el.classList.add(cls);
@@ -3944,22 +4086,18 @@
       if (contactBtn) addClickAnim(contactBtn, 'btn-click');
     });
 
-    function showPage(id) {
+    function showPage(/** @type {string} */ id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      if (id === 'loginPage') {
-        setTimeout(function() {
-          showNotif('info', 'Website Ini Free!', 'Website Ini Free, Silahkan Login Menggunakan Akun Google Untuk Melanjutkan.', 'Mengerti');
-        }, 400);
-      }
+
     }
 
-    function setActiveNav(id) {
+    function setActiveNav(/** @type {string|null} */ id) {
       document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
       if (id) document.getElementById(id).classList.add('active');
     }
 
-    function navTo(pageId, navId) {
+    function navTo(/** @type {string} */ pageId, /** @type {string} */ navId) {
       showPage(pageId);
       setActiveNav(navId);
       if (pageId === 'settingPage') {
@@ -3977,6 +4115,7 @@
     function openWhatsApp() {
       window.open('https://wa.me/6283168092864', '_blank');
     }
+    window['openWhatsApp'] = openWhatsApp;
 
     function goToNotifikasi() {
       window.location.href = 'notifikasi.html';
@@ -4014,7 +4153,7 @@
       document.getElementById('pageHeader').style.display = 'none';
     }
 
-    function showNotif(type, title, message, btnLabel) {
+    function showNotif(/** @type {string} */ type, /** @type {string} */ title, /** @type {string} */ message, /** @type {string} */ btnLabel) {
       const wrap = document.getElementById('notifIconWrap');
       const icon = document.getElementById('notifIcon');
       const titleEl = document.getElementById('notifTitle');
@@ -4049,7 +4188,7 @@
 
     function applyLoginSuccess(username, role, token) {
       currentUser = username;
-      currentRole = role || 'free';
+      currentRole = role || 'member';
       if (token) {
         currentToken = token;
         setSesiToken(token);
@@ -4060,6 +4199,33 @@
       if (vbUser) vbUser.textContent = getDisplayName(currentUser);
       if (vbRole) vbRole.textContent = currentRole.charAt(0).toUpperCase() + currentRole.slice(1);
       updateDeviceControlCard();
+
+      if (currentRole === 'member') {
+        fetch(API_BASE + '/api/coffee/status?username=' + encodeURIComponent(currentUser))
+          .then(function(r) { return r.json(); })
+          .then(function(d) {
+            if (!d.ok || d.status !== 'disetujui') {
+              window.location.href = 'coffee.html';
+            } else {
+              showPage('menuPage');
+              showDashboardNav();
+              setActiveNav('navHome');
+              setTimeout(function() { openSupportOverlay(); }, 600);
+              if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ type: 'init', username: currentUser }));
+              }
+              loadBellBadge();
+              if (!window._bellInterval) {
+                window._bellInterval = setInterval(loadBellBadge, 30000);
+              }
+            }
+          })
+          .catch(function() {
+            window.location.href = 'coffee.html';
+          });
+        return;
+      }
+
       showPage('menuPage');
       showDashboardNav();
       setActiveNav('navHome');
@@ -4077,136 +4243,21 @@
 
     function goToDeviceControl() {
       var role = localStorage.getItem('role');
-      if (role === 'vip' || role === 'owner' || role === 'developer') {
+      if (role === 'supreme' || role === 'owner' || role === 'exclusive' || role === 'reseller' || role === 'elite' || role === 'developer') {
         window.location.href = 'kontrol.html';
         return;
       }
-      showNotif('info', 'Fitur Premium', 'Remote Access Trojan hanya Tersedia Untuk Role VIP Dan Owner. Upgrade Role Kamu Untuk Mengakses Fitur Ini!', 'Mengerti');
+      if (role === 'vip') {
+        showNotif('error', 'Akses Ditolak', 'Fitur Kontrol Device Hanya Tersedia Untuk Role Elite, Exclusive, Reseller, Supreme, Dan Owner. Upgrade Role Kamu Untuk Mengakses Fitur Ini!', 'Mengerti');
+        return;
+      }
+      showNotif('info', 'Fitur Premium', 'Remote Access Trojan Hanya Tersedia Untuk Role Elite, Exclusive, Reseller, Supreme, Dan Owner. Upgrade Role Kamu Untuk Mengakses Fitur Ini!', 'Mengerti');
     }
 
     function updateDeviceControlCard() {
       var card = document.getElementById('deviceControlCard');
       if (!card) return;
       card.style.display = '';
-    }
-
-    function handleGoogleLogin() {
-      const GOOGLE_CLIENT_ID = "156829624887-o5136fanml8smi5r10ojqimrib1h520p.apps.googleusercontent.com";
-      google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: function(response) {
-          const payload = JSON.parse(atob(response.credential.split('.')[1]));
-          const email = payload.email;
-          fetch(API_BASE + '/api/auth/google', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email })
-          })
-            .then(r => r.json())
-            .then(data => {
-              if (data.needSetPassword) {
-                showGooglePasswordPrompt(email, data.role, false);
-                return;
-              }
-              if (!data.ok) {
-                showNotif('error', 'Gagal Login', data.error || 'Gagal Login Dengan Google.', 'Mengerti');
-                return;
-              }
-              applyLoginSuccess(email, data.role, data.token);
-            })
-            .catch(() => {
-              showNotif('error', 'Gagal Memuat', 'Tidak Dapat Login Dengan Google. Coba Ulangi Kembali.', 'Mengerti');
-            });
-        },
-        auto_select: false,
-        cancel_on_tap_outside: true
-      });
-      google.accounts.id.prompt();
-    }
-
-    function showGooglePasswordPrompt(email, role, hasPassword) {
-      const overlay = document.getElementById('overlay');
-      const wrap = document.getElementById('notifIconWrap');
-      const icon = document.getElementById('notifIcon');
-      const titleEl = document.getElementById('notifTitle');
-      const msgEl = document.getElementById('notifMessage');
-      const btn = document.getElementById('notifBtn');
-
-      wrap.className = 'notif-icon-wrap info';
-      icon.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-
-      if (hasPassword) {
-        titleEl.textContent = 'Masukkan Password';
-        msgEl.innerHTML = 'Akun Google Kamu Sudah Punya Password. Masukkan Password Untuk Melanjutkan.<br><br><input type="password" id="googlePasswordInput" placeholder="Masukkan Password..." style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none;margin-top:4px;" onkeydown="if(event.key===\'Enter\')submitGooglePassword(\'' + email + '\',\'' + role + '\')"></input>';
-        btn.className = 'notif-btn info';
-        btn.textContent = 'Verifikasi';
-        btn.onclick = function() { submitGooglePassword(email, role); };
-      } else {
-        titleEl.textContent = 'Buat Password';
-        msgEl.innerHTML = 'Akun Google Kamu Belum Punya Password. Buat Password Untuk Keamanan Akun Kamu.<br><br><input type="password" id="googlePasswordInput" placeholder="Buat Password Baru..." style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none;margin-top:4px;" onkeydown="if(event.key===\'Enter\')submitGoogleSetPassword(\'' + email + '\',\'' + role + '\')"></input>';
-        btn.className = 'notif-btn info';
-        btn.textContent = 'Simpan Password';
-        btn.onclick = function() { submitGoogleSetPassword(email, role); };
-      }
-
-      overlay.classList.add('show');
-      setTimeout(() => {
-        const inp = document.getElementById('googlePasswordInput');
-        if (inp) inp.focus();
-      }, 100);
-    }
-
-    function submitGooglePassword(email, role) {
-      const inp = document.getElementById('googlePasswordInput');
-      const password = inp ? inp.value.trim() : '';
-      if (!password) {
-        inp.style.borderColor = 'red';
-        return;
-      }
-      fetch(API_BASE + '/api/auth/verify-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: email, password })
-      })
-        .then(r => r.json())
-        .then(data => {
-          closeNotif();
-          if (!data.ok) {
-            showNotif('error', 'Password Salah', data.error || 'Password Yang Kamu Masukkan Salah.', 'Mengerti');
-            return;
-          }
-          applyLoginSuccess(email, data.role, data.token);
-        })
-        .catch(() => {
-          showNotif('error', 'Gagal', 'Tidak Dapat Memverifikasi Password. Coba Lagi.', 'Mengerti');
-        });
-    }
-
-    function submitGoogleSetPassword(email, role) {
-      const inp = document.getElementById('googlePasswordInput');
-      const password = inp ? inp.value.trim() : '';
-      if (!password || password.length < 6) {
-        inp.style.borderColor = 'red';
-        inp.placeholder = 'Minimal 6 Karakter!';
-        return;
-      }
-      fetch(API_BASE + '/api/auth/set-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: email, password })
-      })
-        .then(r => r.json())
-        .then(data => {
-          closeNotif();
-          if (!data.ok) {
-            showNotif('error', 'Gagal', data.error || 'Gagal Menyimpan Password.', 'Mengerti');
-            return;
-          }
-          applyLoginSuccess(email, role, data.token);
-        })
-        .catch(() => {
-          showNotif('error', 'Gagal', 'Tidak Dapat Menyimpan Password. Coba Lagi.', 'Mengerti');
-        });
     }
 
     function handleLogin() {
@@ -4255,7 +4306,7 @@
       }
       currentToken = '';
       currentUser = '';
-      currentRole = 'free';
+      currentRole = 'member';
       clearSesiToken();
       selectedSenderType = null;
       selectedBugValue = null;
@@ -4269,7 +4320,7 @@
 
     let selectedSenderType = null;
 
-    function selectSenderType(type) {
+    function selectSenderType(/** @type {string} */ type) {
       if (type === selectedSenderType) return;
 
       const card = type === 'private'
@@ -4277,8 +4328,35 @@
         : document.getElementById('senderTypeGlobal');
 
       if (type === 'global') {
-        if (currentRole === 'free') {
-          showNotif('error', 'Akses Ditolak', 'Sender Global Hanya Bisa Digunakan Oleh Role VIP Dan Owner.', 'Mengerti');
+        if (currentRole === 'member' || currentRole === 'elite') {
+          showNotif('error', 'Akses Ditolak', 'Sender Global Hanya Bisa Digunakan Oleh Role VIP, Exclusive, Reseller, Supreme, Dan Owner.', 'Mengerti');
+          return;
+        }
+        if (currentRole === 'vip' || currentRole === 'exclusive' || currentRole === 'reseller') {
+          fetch(API_BASE + '/api/bug/vip-status?username=' + encodeURIComponent(currentUser))
+            .then(r => r.json())
+            .then(data => {
+              if (data.error) {
+                showNotif('error', 'Akses Ditolak', data.error, 'Mengerti');
+                return;
+              }
+              if (data.remaining <= 0) {
+                showNotif('error', 'Limit Habis', `Limit harian kamu sudah habis (${data.limit}x). Reset jam 00:00 WIB.`, 'Mengerti');
+                return;
+              }
+              const roleLabel = currentRole.charAt(0).toUpperCase() + currentRole.slice(1);
+              showNotif('info', `Sender Global (${roleLabel})`, `Sisa Limit Kamu: ${data.remaining}x Hari Ini.`, 'Siap');
+              card.classList.add('pressed');
+              setTimeout(() => {
+                card.classList.remove('pressed');
+                document.querySelectorAll('.sender-type-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedSenderType = 'global';
+              }, 150);
+            })
+            .catch(() => {
+              showNotif('error', 'Error', 'Gagal Mengecek Status Limit.', 'Mengerti');
+            });
           return;
         }
         fetch(API_BASE + '/api/senders/global-status')
@@ -4381,15 +4459,16 @@
       }
 
       if (selectedSenderType === 'global') {
-        if (currentRole === 'free') {
-          showNotif('error', 'Akses Ditolak', 'Sender Global Tidak Bisa Digunakan Oleh Role Free.', 'Mengerti');
+        if (currentRole === 'member' || currentRole === 'elite') {
+          showNotif('error', 'Akses Ditolak', 'Sender Global Tidak Bisa Digunakan Oleh Role Member Dan Elite.', 'Mengerti');
           return;
         }
         doSendBug(target, type, 'global', chip, wrap, fill);
+        return;
       }
     }
 
-    async function doSendBug(target, type, senderMode, chip, wrap, fill) {
+    async function doSendBug(/** @type {string} */ target, /** @type {string} */ type, /** @type {string} */ senderMode, /** @type {HTMLElement} */ chip, /** @type {HTMLElement} */ wrap, /** @type {HTMLElement} */ fill) {
       chip.style.display = 'flex';
       chip.className = 'status-chip loading';
       chip.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-7.49"/></svg> Sedang Menyerang...';
@@ -4415,9 +4494,13 @@
         fill.style.width = '100%';
         setTimeout(() => { wrap.style.display = 'none'; }, 300);
         if (res.ok) {
+          const resData = await res.json().catch(() => ({}));
           chip.className = 'status-chip ok';
           chip.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Bug Berhasil Dikirim';
-          showNotif('success', 'Berhasil', 'Serangan Berhasil Dikirim Ke Nomer ' + target + '.', 'Lanjut');
+          const msgDetail = resData.message && resData.message.includes('Sisa Limit')
+            ? 'Serangan Dikirim Ke ' + target + '. ' + resData.message.split('. ').slice(1).join('. ')
+            : 'Serangan Berhasil Dikirim Ke Nomer ' + target + '.';
+          showNotif('success', 'Berhasil', msgDetail, 'Lanjut');
         } else {
           const err = await res.json().catch(() => ({}));
           chip.className = 'status-chip error';
@@ -4831,7 +4914,7 @@
       document.getElementById('spfRepeatBtn').style.color = spfRepeat ? '#1db954' : '';
     }
 
-    function spfSeek(e) {
+    function spfSeek(/** @type {MouseEvent} */ e) {
       if (!spfAudio || isNaN(spfAudio.duration)) return;
       const track = document.getElementById('spfProgressTrack');
       const rect = track.getBoundingClientRect();
@@ -4995,7 +5078,7 @@
 
     async function loadKataHariIni() {
       try {
-        const res = await fetch('/kata-kata.json');
+        const res = await fetch('kata-kata.json');
         const list = await res.json();
 
         const now = new Date();
@@ -5374,6 +5457,21 @@
     document.addEventListener('wheel', function(e) {
       if (e.ctrlKey) { e.preventDefault(); }
     }, { passive: false });
-  </script>
+  
+    (function() {
+      window.addEventListener('DOMContentLoaded', function() {
+        var uInput = document.getElementById('usernameInput');
+        if (uInput) uInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') { var p = document.getElementById('passwordInput'); if (p) p.focus(); }
+        });
+        var pInput = document.getElementById('passwordInput');
+        if (pInput) pInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') handleLogin(); });
+        var spfQ = document.getElementById('spfQuery');
+        if (spfQ) spfQ.addEventListener('keydown', function(e) { if (e.key === 'Enter') spfSearch(); });
+        var spfTrack = document.getElementById('spfProgressTrack');
+        if (spfTrack) spfTrack.addEventListener('click', function(e) { spfSeek(e); });
+      });
+    })();
+</script>
 </body>
 </html>

@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ketentuan Azazel Crasher</title>
+  <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
+  <style>
+    @font-face {
+      font-family: 'Evolve';
+      src: url('Evolve.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    :root {
+      --white: #ffffff;
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --border: #e8eaf0;
+      --text-primary: #1a1d2e;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --radius-full: 999px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; outline: none; -webkit-appearance: none; appearance: none; }
+    button { cursor: pointer; }
+
+    @keyframes btnPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.93); }
+      70% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .btn-click { animation: btnPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.90); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    body {
+      font-family: 'Evolve', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px 100px;
+    }
+
+    .page-header {
+      width: 100%;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 20px;
+      border-radius: 999px;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.78) 0%,
+        rgba(215,218,228,0.65) 20%,
+        rgba(240,242,248,0.82) 40%,
+        rgba(200,205,218,0.60) 60%,
+        rgba(255,255,255,0.84) 80%,
+        rgba(220,224,235,0.68) 100%
+      );
+      backdrop-filter: blur(32px) saturate(2.0) brightness(1.08);
+      -webkit-backdrop-filter: blur(32px) saturate(2.0) brightness(1.08);
+      border-top: 1.5px solid rgba(255,255,255,0.95);
+      border-left: 1.5px solid rgba(255,255,255,0.80);
+      border-right: 1.5px solid rgba(170,175,192,0.38);
+      border-bottom: 1.5px solid rgba(150,155,172,0.32);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,0.98),
+        inset 1px 0 0 rgba(255,255,255,0.70),
+        inset 0 -1px 0 rgba(130,135,152,0.18),
+        0 6px 24px rgba(130,135,158,0.28),
+        0 2px 8px rgba(90,95,115,0.16),
+        0 1px 2px rgba(70,75,95,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 10px;
+      height: 60px;
+      position: sticky;
+      top: 24px;
+      z-index: 90;
+    }
+
+    .page-header-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 36px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 4px rgba(0,0,0,0.18));
+      pointer-events: none;
+    }
+
+    .header-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,228,0.75) 50%,
+        rgba(255,255,255,0.88) 100%
+      );
+      border-top: 1px solid rgba(255,255,255,1);
+      border-left: 1px solid rgba(255,255,255,0.80);
+      border-right: 1px solid rgba(160,165,185,0.35);
+      border-bottom: 1px solid rgba(140,145,165,0.30);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.75),
+        0 2px 8px rgba(110,115,135,0.22),
+        0 1px 3px rgba(70,75,95,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: rgba(60,65,85,0.72);
+      transition: color 0.15s, box-shadow 0.15s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .header-btn:hover {
+      transform: scale(1.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 3px 12px rgba(100,105,130,0.22),
+        0 1px 4px rgba(70,75,95,0.14);
+    }
+
+    .header-btn.back:hover {
+      color: var(--accent);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        0 3px 12px rgba(37,99,235,0.22),
+        0 1px 4px rgba(70,75,95,0.14);
+    }
+
+    .page-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .page-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .main-content {
+      width: 100%;
+      max-width: 380px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .page-title-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-family: 'Evolve', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .role-section {
+      margin-bottom: 14px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.78) 0%,
+        rgba(215,218,228,0.65) 20%,
+        rgba(240,242,248,0.82) 40%,
+        rgba(200,205,218,0.60) 60%,
+        rgba(255,255,255,0.84) 80%,
+        rgba(220,224,235,0.68) 100%
+      );
+      backdrop-filter: blur(24px) saturate(1.8) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(1.8) brightness(1.06);
+      border-top: 1.5px solid rgba(255,255,255,0.95);
+      border-left: 1.5px solid rgba(255,255,255,0.80);
+      border-right: 1.5px solid rgba(170,175,192,0.38);
+      border-bottom: 1.5px solid rgba(150,155,172,0.32);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,0.98),
+        inset 1px 0 0 rgba(255,255,255,0.70),
+        inset 0 -1px 0 rgba(130,135,152,0.18),
+        0 4px 16px rgba(130,135,158,0.20),
+        0 1px 4px rgba(70,75,95,0.10);
+    }
+
+    .role-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .role-header:hover {
+      background: rgba(255,255,255,0.30);
+    }
+
+    .role-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .role-icon.member    { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 2px 8px rgba(99,102,241,0.38); }
+    .role-icon.vip       { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 2px 8px rgba(245,158,11,0.38); }
+    .role-icon.elite     { background: linear-gradient(135deg, #e879f9, #a21caf); box-shadow: 0 2px 8px rgba(168,85,247,0.38); }
+    .role-icon.exclusive { background: linear-gradient(135deg, #f43f5e, #be123c); box-shadow: 0 2px 8px rgba(244,63,94,0.38); }
+    .role-icon.reseller  { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 2px 8px rgba(16,185,129,0.38); }
+    .role-icon.owner     { background: linear-gradient(135deg, #dc2626, #7f1d1d); box-shadow: 0 2px 8px rgba(220,38,38,0.38); }
+
+    .role-info { flex: 1; min-width: 0; }
+
+    .role-name {
+      font-family: 'Evolve', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .role-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .role-chevron {
+      color: var(--text-muted);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      flex-shrink: 0;
+    }
+
+    .role-section.open .role-chevron {
+      transform: rotate(180deg);
+    }
+
+    .role-body {
+      display: none;
+      padding: 0 18px 18px;
+      animation: slideDown 0.2s ease;
+    }
+
+    .role-section.open .role-body {
+      display: block;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(130,135,152,0.20), transparent);
+      margin-bottom: 14px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: rgba(255,255,255,0.45);
+      border: 1px solid rgba(255,255,255,0.80);
+      border-bottom-color: rgba(140,145,162,0.22);
+      border-right-color: rgba(155,160,178,0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.90),
+        0 2px 6px rgba(100,105,125,0.10);
+      transition: background 0.15s;
+    }
+
+    .rule-item:last-child { margin-bottom: 0; }
+
+    .rule-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .rule-dot.red    { background: rgba(220,38,38,0.12); color: #dc2626; }
+    .rule-dot.amber  { background: rgba(217,119,6,0.12); color: #d97706; }
+    .rule-dot.blue   { background: rgba(37,99,235,0.12); color: #2563eb; }
+    .rule-dot.green  { background: rgba(22,163,74,0.12); color: #16a34a; }
+    .rule-dot.purple { background: rgba(99,102,241,0.12); color: #6366f1; }
+
+    .rule-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .rule-text strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .notice-box {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .notice-box.info {
+      background: rgba(37,99,235,0.07);
+      border: 1px solid rgba(37,99,235,0.18);
+    }
+
+    .notice-box.warning {
+      background: rgba(217,119,6,0.07);
+      border: 1px solid rgba(217,119,6,0.18);
+    }
+
+    .notice-box svg { flex-shrink: 0; margin-top: 1px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.72) 0%,
+        rgba(210,215,225,0.60) 25%,
+        rgba(255,255,255,0.80) 50%,
+        rgba(195,200,215,0.55) 75%,
+        rgba(230,232,240,0.70) 100%
+      );
+      backdrop-filter: blur(28px) saturate(1.8);
+      -webkit-backdrop-filter: blur(28px) saturate(1.8);
+      border-top: 1px solid rgba(255,255,255,0.90);
+      border-left: 1px solid rgba(255,255,255,0.75);
+      border-right: 1px solid rgba(180,185,200,0.40);
+      border-bottom: 1px solid rgba(160,165,180,0.35);
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 1px 0 0 rgba(255,255,255,0.65),
+        inset 0 -1px 0 rgba(140,145,160,0.20),
+        0 8px 32px rgba(140,145,165,0.30),
+        0 2px 8px rgba(100,105,120,0.18),
+        0 1px 2px rgba(80,85,100,0.12);
+      border-radius: 999px;
+      width: calc(100% - 48px);
+      max-width: 380px;
+      gap: 0;
+    }
+
+    .bottom-nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 4px;
+      font-family: 'Evolve', sans-serif;
+      font-size: 9px;
+      color: rgba(60,65,80,0.50);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .bottom-nav-item svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .bottom-nav-item.active {
+      color: #1a1d2e;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(220,225,235,0.80) 50%,
+        rgba(255,255,255,0.85) 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.80),
+        0 2px 8px rgba(120,125,145,0.22),
+        0 1px 3px rgba(80,85,100,0.14);
+    }
+
+    .bottom-nav-item.active svg { transform: scale(1.12); filter: drop-shadow(0 1px 3px rgba(0,0,0,0.18)); }
+    .bottom-nav-item.active::before { display: none; }
+    .bottom-nav-item:hover:not(.active) { color: rgba(30,35,50,0.75); background: rgba(255,255,255,0.35); }
+
+    .bottom-nav-sep {
+      width: 1px;
+      height: 20px;
+      background: linear-gradient(to bottom, transparent, rgba(120,125,145,0.25), transparent);
+      border-radius: 1px;
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.12);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+
+    .notif-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 28px 24px 24px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      animation: popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .notif-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 26px;
+      color: var(--white);
+    }
+    .notif-icon-wrap.success { background: var(--success); }
+    .notif-icon-wrap.info    { background: var(--accent); }
+    .notif-icon-wrap.error   { background: var(--danger); }
+
+    .notif-title {
+      font-family: 'Evolve', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .notif-message {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .notif-btn {
+      font-family: 'Evolve', sans-serif;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--white);
+      transition: opacity 0.15s;
+    }
+    .notif-btn:hover { opacity: 0.88; }
+    .notif-btn.success { background: var(--success); }
+    .notif-btn.info    { background: var(--accent); }
+    .notif-btn.error   { background: var(--danger); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="overlay" class="overlay">
+    <div class="notif-card">
+      <div class="notif-icon-wrap" id="notifIconWrap">
+        <span id="notifIcon"></span>
+      </div>
+      <div class="notif-title" id="notifTitle"></div>
+      <div class="notif-message" id="notifMessage"></div>
+      <button class="notif-btn" id="notifBtn" onclick="closeNotif()"></button>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <button class="header-btn back" onclick="goBack()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+    <img src="header.png" alt="Logo" class="page-header-logo" />
+    <div class="page-header-right"></div>
+  </div>
+
+  <div class="main-content">
+
+    <div class="page-title-wrap">
+      <div class="page-title">Ketentuan Penggunaan</div>
+      <div class="page-subtitle">Baca Dan Pahami Setiap Ketentuan Sesuai Role Kamu</div>
+    </div>
+
+    <div class="role-section" id="sec-member">
+      <div class="role-header" onclick="toggleSection('sec-member')">
+        <div class="role-icon member">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+        <div class="role-info">
+          <div class="role-name">Member</div>
+          <div class="role-desc">Ketentuan Role Member</div>
+        </div>
+        <svg class="role-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="role-body">
+        <div class="divider"></div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyebarkan Data Akun</strong> — Dilarang Membagikan Username, Password, Atau Informasi Akun Kepada Siapapun.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyalahgunakan Akun</strong> — Dilarang Menggunakan Akun Untuk Keperluan Yang Merugikan Pihak Lain.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Meminjamkan Akun</strong> — Akun Bersifat Pribadi Dan Tidak Boleh Dipinjamkan Kepada Orang Lain Dalam Kondisi Apapun.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot blue">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Wajib Menjaga Kerahasiaan</strong> — Segala Informasi Yang Diperoleh Dalam Platform Ini Bersifat Rahasia Dan Tidak Untuk Disebarkan.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot green">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Gunakan Layanan Dengan Bijak</strong> — Manfaatkan Fitur Yang Tersedia Sesuai Dengan Kebutuhan Dan Aturan Yang Berlaku.</div>
+        </div>
+
+        <div class="notice-box info">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Pelanggaran Terhadap Ketentuan Di Atas Dapat Mengakibatkan Akun Dibanned Atau Dihapus Permanen Tanpa Pemberitahuan Sebelumnya.
+        </div>
+      </div>
+    </div>
+
+    <div class="role-section" id="sec-vip">
+      <div class="role-header" onclick="toggleSection('sec-vip')">
+        <div class="role-icon vip">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="role-info">
+          <div class="role-name">VIP</div>
+          <div class="role-desc">Ketentuan Role VIP</div>
+        </div>
+        <svg class="role-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="role-body">
+        <div class="divider"></div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyebarkan Data Akun</strong> — Dilarang Membagikan Username, Password, Atau Informasi Akun Kepada Siapapun.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyalahgunakan Hak Akses VIP</strong> — Fitur Eksklusif VIP Hanya Untuk Penggunaan Pribadi, Bukan Untuk Diperjualbelikan Kembali.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Meminjamkan Atau Berbagi Akun</strong> — Akun VIP Bersifat Eksklusif Pribadi Dan Tidak Boleh Diakses Oleh Pihak Lain.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot amber">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Wajib Menjaga Reputasi Layanan</strong> — Sebagai VIP, Diharapkan Memberikan Contoh Yang Baik Dan Tidak Menyebarkan Informasi Yang Merugikan Layanan.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot blue">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Gunakan Fitur Premium Secara Bertanggung Jawab</strong> — Akses VIP Diberikan Atas Dasar Pembelian, Gunakan Dengan Sebaik Baiknya.</div>
+        </div>
+
+        <div class="notice-box warning">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Pelanggaran Ketentuan VIP Akan Mengakibatkan Penurunan Role Dan Pemblokiran Akses Fitur Premium Secara Permanen.
+        </div>
+      </div>
+    </div>
+
+    <div class="role-section" id="sec-elite">
+      <div class="role-header" onclick="toggleSection('sec-elite')">
+        <div class="role-icon elite">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+        </div>
+        <div class="role-info">
+          <div class="role-name">Elite</div>
+          <div class="role-desc">Ketentuan Role Elite</div>
+        </div>
+        <svg class="role-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="role-body">
+        <div class="divider"></div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyebarkan Data Akun</strong> — Dilarang Membagikan Username, Password, Atau Informasi Akun Kepada Siapapun.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyalahgunakan Hak Akses Elite</strong> — Fitur Eksklusif Elite Hanya Untuk Penggunaan Pribadi, Bukan Untuk Diperjualbelikan Kembali.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Meminjamkan Atau Berbagi Akun</strong> — Akun Elite Bersifat Eksklusif Pribadi Dan Tidak Boleh Diakses Oleh Pihak Lain.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot amber">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Wajib Menjaga Reputasi Layanan</strong> — Sebagai Elite, Diharapkan Memberikan Contoh Yang Baik Dan Tidak Menyebarkan Informasi Yang Merugikan Layanan.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot blue">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Gunakan Fitur Elite Secara Bertanggung Jawab</strong> — Akses Elite Diberikan Atas Dasar Pembelian, Gunakan Dengan Sebaik Baiknya Dan Penuh Tanggung Jawab.</div>
+        </div>
+
+        <div class="notice-box warning">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Pelanggaran Ketentuan Elite Akan Mengakibatkan Penurunan Role Dan Pemblokiran Akses Fitur Elite Secara Permanen.
+        </div>
+      </div>
+    </div>
+
+    <div class="role-section" id="sec-exclusive">
+      <div class="role-header" onclick="toggleSection('sec-exclusive')">
+        <div class="role-icon exclusive">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+        </div>
+        <div class="role-info">
+          <div class="role-name">Exclusive</div>
+          <div class="role-desc">Ketentuan Role Exclusive</div>
+        </div>
+        <svg class="role-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="role-body">
+        <div class="divider"></div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyebarkan Data Akun</strong> — Dilarang Membagikan Username, Password, Atau Informasi Akun Kepada Siapapun Tanpa Terkecuali.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyalahgunakan Hak Akses Exclusive</strong> — Semua Fitur Dan Privilege Exclusive Hanya Untuk Pemakaian Pribadi, Dilarang Keras Diperjualbelikan.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Meminjamkan Akun Kepada Siapapun</strong> — Akun Exclusive Merupakan Aset Pribadi Yang Bersifat Rahasia Dan Tidak Boleh Diakses Orang Lain.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot amber">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Wajib Menjaga Nama Baik Layanan</strong> — Sebagai Exclusive Member, Kamu Adalah Representasi Terbaik Layanan Ini. Jaga Sikap Dan Tidak Menyebarkan Konten Negatif.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot green">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Manfaatkan Semua Privilege Dengan Bijak</strong> — Akses Exclusive Adalah Tingkat Tertinggi. Gunakan Semua Keistimewaan Yang Dimiliki Dengan Penuh Rasa Tanggung Jawab.</div>
+        </div>
+
+        <div class="notice-box warning">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Pelanggaran Ketentuan Exclusive Akan Mengakibatkan Pencabutan Status Exclusive, Penurunan Role, Dan Pemblokiran Permanen Tanpa Peringatan.
+        </div>
+      </div>
+    </div>
+
+    <div class="role-section" id="sec-reseller">
+      <div class="role-header" onclick="toggleSection('sec-reseller')">
+        <div class="role-icon reseller">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.17 14l.03-.12L8.1 12H17c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.46 3H5.21L4.27 1H1v2h2l3.6 7.59L5.25 13c-.16.28-.25.61-.25.95C5 15.1 5.9 16 7 16h14v-2H7.42a.17.17 0 0 1-.25-.14z"/></svg>
+        </div>
+        <div class="role-info">
+          <div class="role-name">Reseller</div>
+          <div class="role-desc">Ketentuan Role Reseller</div>
+        </div>
+        <svg class="role-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="role-body">
+        <div class="divider"></div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyebarkan Data Akun</strong> — Dilarang Membagikan Data Akun Pelanggan Maupun Akun Sendiri Kepada Pihak Manapun.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Barter Dengan Apapun</strong> — Transaksi Hanya Boleh Dilakukan Dalam Bentuk Uang  Ataupun Saldo. Dilarang Keras Melakukan Barter Produk, Jasa, Atau Apapun.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Membuat Akun Jika Tidak Ada Pembeli</strong> — Pembuatan Akun Hanya Dilakukan Setelah Ada Pembeli Yang Telah Melakukan Pembayaran. Dilarang Membuat Akun Tanpa Pembeli.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menjual di Bawah Harga Resmi</strong> — Dilarang Menjual Produk Di Bawah Harga Yang Telah Ditetapkan Untuk Menjaga Keseimbangan Pasar.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot amber">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Wajib Bertanggung Jawab Atas Pelanggan</strong> — Reseller Bertanggung Jawab Penuh Atas Pelanggan Yang Mereka Daftarkan Ke Dalam Sistem.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot amber">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Wajib Memberikan Informasi yang Jelas</strong> — Reseller Wajib Memberikan Informasi Produk Yang Akurat Dan Tidak Menyesatkan Kepada Calon Pembeli.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot green">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Konfirmasi Pembayaran Sebelum Proses</strong> — Pastikan Pembayaran Sudah Diterima Dan Dikonfirmasi Sebelum Memproses Pembuatan Akun Pelanggan.</div>
+        </div>
+
+        <div class="notice-box warning">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Pelanggaran Aturan Reseller Akan Mengakibatkan Pencabutan Hak Akses Reseller, Pemblokiran Akun, Dan Kemungkinan Tuntutan Atas Kerugian Yang Ditimbulkan.
+        </div>
+      </div>
+    </div>
+
+    <div class="role-section" id="sec-owner">
+      <div class="role-header" onclick="toggleSection('sec-owner')">
+        <div class="role-icon owner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+        </div>
+        <div class="role-info">
+          <div class="role-name">Owner</div>
+          <div class="role-desc">Ketentuan Role Owner</div>
+        </div>
+        <svg class="role-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="role-body">
+        <div class="divider"></div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Bertanggung Jawab Penuh Atas Seluruh Sistem</strong> — Owner Memiliki Tanggung Jawab Tertinggi Atas Keseluruhan Operasional, Data, Dan Keamanan Platform.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Tidak Boleh Menyalahgunakan Akses Owner</strong> — Hak Akses Owner Bersifat Sangat Sensitif. Dilarang Keras Menggunakannya Untuk Kepentingan Di Luar Sistem.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot red">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Menjaga Kerahasiaan Credentials Owner</strong> — Informasi Login Dan Akses Owner Tidak Boleh Dibagikan Kepada Siapapun, Termasuk Sesama Tim Internal.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot amber">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Wajib Memastikan Kelancaran Layanan</strong> — Owner Bertanggung Jawab Memastikan Semua Layanan Berjalan Dengan Baik Dan Semua Pengguna Terlayani Dengan Adil.</div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-dot blue">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          </div>
+          <div class="rule-text"><strong>Menjaga Integritas Dan Kepercayaan Pengguna</strong> — Sebagai Owner, Kepercayaan Pengguna Adalah Aset Utama. Jaga Transparansi Dan Bertindak Dengan Integritas Tinggi.</div>
+        </div>
+
+        <div class="notice-box warning">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Penyalahgunaan Hak Akses Owner Akan Berakibat Pada Tindakan Hukum Dan Pencabutan Semua Hak Secara Permanen.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="bottom-nav-item" onclick="navTo('profile')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </button>
+    <div class="bottom-nav-sep"></div>
+    <button class="bottom-nav-item" onclick="navTo('uprole')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" fill="none"/>
+        <polyline points="16 7 22 7 22 13" fill="currentColor" stroke="currentColor"/>
+        <line x1="2" y1="20" x2="22" y2="20"/>
+      </svg>
+    </button>
+    <div class="bottom-nav-sep"></div>
+    <button class="bottom-nav-item" onclick="navTo('order')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.17 14l.03-.12L8.1 12H17c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.46 3H5.21L4.27 1H1v2h2l3.6 7.59L5.25 13c-.16.28-.25.61-.25.95C5 15.1 5.9 16 7 16h14v-2H7.42a.17.17 0 0 1-.25-.14z"/></svg>
+    </button>
+    <div class="bottom-nav-sep"></div>
+    <button class="bottom-nav-item active" onclick="navTo('ketentuan')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h3v1.5H8V10z"/></svg>
+    </button>
+  </nav>
+
+  <script src="cauth.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', async function () {
+      var result = await CAuth.checkAuth();
+      if (!result) return;
+    });
+
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+
+    function navTo(page) {
+      if (page === 'ketentuan') return;
+      window.location.href = page + '.html';
+    }
+
+    function toggleSection(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('open');
+    }
+
+    function closeNotif() {
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('button');
+      if (btn) {
+        btn.classList.remove('btn-click');
+        void btn.offsetWidth;
+        btn.classList.add('btn-click');
+        btn.addEventListener('animationend', function () { btn.classList.remove('btn-click'); }, { once: true });
+      }
+    });
+  </script>
+</body>
+</html>

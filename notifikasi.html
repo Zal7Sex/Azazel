@@ -12,13 +12,6 @@
       font-weight: normal;
       font-style: normal;
     }
-    @font-face {
-      font-family: 'Eternal';
-      src: url('Eternal.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-
     :root {
       --chrome-bg: linear-gradient(160deg, #e8eaf0 0%, #f4f5f8 30%, #dde0e8 60%, #eceef3 100%);
       --chrome-surface: linear-gradient(145deg,
@@ -154,7 +147,7 @@
     .header-text { flex: 1; }
 
     .header-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: var(--text-primary);
@@ -305,7 +298,7 @@
     }
 
     .empty-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: var(--text-secondary);
@@ -387,24 +380,30 @@
   </div>
 </div>
 
+<script src="cauth.js"></script>
 <script>
-  var API_BASE = '';
-  var API_BASE_READY = (async function() {
-    try {
-      const r = await fetch('https://raw.githubusercontent.com/Zal7Sex/Azazel/main/api.txt');
-      const text = await r.text();
-      API_BASE = text.trim().replace(/\/+$/, '');
-    } catch(e) {
-      API_BASE = '';
+  window.addEventListener('DOMContentLoaded', async function () {
+    var result = await CAuth.checkAuth();
+    if (!result) return;
+    loadNotif();
+  });
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('button');
+    if (btn) {
+      btn.classList.remove('btn-click');
+      void btn.offsetWidth;
+      btn.classList.add('btn-click');
+      btn.addEventListener('animationend', function () { btn.classList.remove('btn-click'); }, { once: true });
     }
-  })();
+  });
 
   function getToken() {
-    try { return localStorage.getItem('azazel_sesi_token') || ''; } catch { return ''; }
+    return CAuth.getSesiToken();
   }
 
   function goBack() {
-    window.location.href = '/';
+    window.location.href = 'index.html';
   }
 
   function timeAgo(isoStr) {
@@ -431,10 +430,10 @@
   }
 
   async function loadNotif() {
-    await API_BASE_READY;
+    await CAuth.getApiBaseReady();
     const token = getToken();
     try {
-      const r = await fetch(API_BASE + '/api/notifikasi', {
+      const r = await fetch(CAuth.getApiBase() + '/api/notifikasi', {
         headers: { 'x-token': token }
       });
       const data = await r.json();
@@ -521,7 +520,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  loadNotif();
   setInterval(loadNotif, 30000);
 </script>
 </body>

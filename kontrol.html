@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kontrol Device</title>
+  <title>Kontrol Azazel Crasher</title>
   <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
   <style>
     @font-face {
@@ -38,10 +38,12 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; outline: none; -webkit-appearance: none; appearance: none; }
-    button { user-select: none; -webkit-user-select: none; cursor: pointer; }
-    button:active { transform: scale(0.93); opacity: 0.82; transition: transform 0.08s cubic-bezier(0.34,1.56,0.64,1), opacity 0.08s ease; }
-    button { transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), opacity 0.18s ease; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; outline: none; -webkit-appearance: none; appearance: none; border: none; }
+    button { user-select: none; -webkit-user-select: none; cursor: pointer; outline: none; box-shadow: none; border: none; background: none; -webkit-focus-ring-color: transparent; }
+    button:focus { outline: none; box-shadow: none; }
+    button:focus-visible { outline: none; box-shadow: none; }
+    button { transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), opacity 0.22s ease; }
+    button:active { transform: scale(0.91); opacity: 0.78; transition: transform 0.10s cubic-bezier(0.25,0.8,0.25,1), opacity 0.10s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -121,7 +123,7 @@
     .page-header-text { flex: 1; }
 
     .page-header-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: #ffffff;
@@ -235,7 +237,7 @@
     .device-card-info { flex: 1; min-width: 0; }
 
     .device-card-name {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 14px;
       font-weight: 700;
       color: #1a1d2e;
@@ -547,7 +549,7 @@
     .notif-icon-wrap.info { background: var(--accent); }
 
     .notif-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
@@ -602,7 +604,7 @@
     }
 
     .input-sheet-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
@@ -991,7 +993,7 @@
     .device-banner-card-text { flex: 1; min-width: 0; }
 
     .device-banner-card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
@@ -1032,6 +1034,93 @@
       border-radius: var(--radius);
       margin-top: 14px;
       object-fit: cover;
+    }
+    .warna-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.52);
+      z-index: 1200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .warna-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .warna-sheet {
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 20px 20px 32px;
+      width: 100%;
+      max-width: 480px;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.34, 1.26, 0.64, 1);
+      box-shadow: 0 -4px 32px rgba(0,0,0,0.14);
+    }
+    .warna-overlay.show .warna-sheet {
+      transform: translateY(0);
+    }
+    .warna-sheet-title {
+      font-family: 'Evolve', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .warna-sheet-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .warna-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .warna-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+    .warna-swatch {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      border: 2.5px solid transparent;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .warna-item:active .warna-swatch {
+      transform: scale(0.9);
+    }
+    .warna-item.selected .warna-swatch {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.22), 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .warna-label {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .warna-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .warna-actions .btn {
+      flex: 1;
     }
   </style>
 </head>
@@ -1090,11 +1179,103 @@
   </div>
 </div>
 
+<div class="input-overlay" id="putarVideoOverlay">
+  <div class="input-sheet">
+    <div class="input-sheet-title">PUTAR VIDEO</div>
+    <div class="input-sheet-desc">Pilih video yang ingin diputar di device.</div>
+    <div id="videoChoiceList" style="display:flex;flex-direction:column;gap:10px;margin-top:4px;margin-bottom:4px;">
+      <button class="btn btn-danger" style="justify-content:flex-start;gap:10px;" onclick="submitPutarVideo('1')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Video 1
+      </button>
+      <button class="btn btn-danger" style="justify-content:flex-start;gap:10px;" onclick="submitPutarVideo('2')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Video 2
+      </button>
+      <button class="btn btn-danger" style="justify-content:flex-start;gap:10px;" onclick="submitPutarVideo('3')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Video 3
+      </button>
+      <button class="btn btn-danger" style="justify-content:flex-start;gap:10px;" onclick="submitPutarVideo('4')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Video 4
+      </button>
+    </div>
+    <div class="input-sheet-actions" style="margin-top:8px;">
+      <button class="btn btn-ghost" onclick="closePutarVideoOverlay()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<div class="warna-overlay" id="warnaLayarOverlay">
+  <div class="warna-sheet">
+    <div class="warna-sheet-title">WARNA LAYAR</div>
+    <div class="warna-sheet-desc">Pilih Warna Yang Akan Ditampilkan Penuh Di Layar Device.</div>
+    <div class="warna-grid" id="warnaGrid">
+      <button class="warna-item" data-warna="#FF0000" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#FF0000;"></div>
+        <span class="warna-label">Merah</span>
+      </button>
+      <button class="warna-item" data-warna="#FF6600" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#FF6600;"></div>
+        <span class="warna-label">Oranye</span>
+      </button>
+      <button class="warna-item" data-warna="#FFFF00" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#FFFF00;"></div>
+        <span class="warna-label">Kuning</span>
+      </button>
+      <button class="warna-item" data-warna="#00CC00" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#00CC00;"></div>
+        <span class="warna-label">Hijau</span>
+      </button>
+      <button class="warna-item" data-warna="#00CCFF" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#00CCFF;"></div>
+        <span class="warna-label">Cyan</span>
+      </button>
+      <button class="warna-item" data-warna="#0033FF" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#0033FF;"></div>
+        <span class="warna-label">Biru</span>
+      </button>
+      <button class="warna-item" data-warna="#9900FF" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#9900FF;"></div>
+        <span class="warna-label">Ungu</span>
+      </button>
+      <button class="warna-item" data-warna="#FF00AA" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#FF00AA;"></div>
+        <span class="warna-label">Pink</span>
+      </button>
+      <button class="warna-item" data-warna="#FFFFFF" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#FFFFFF;border:1.5px solid #e0e0e0;"></div>
+        <span class="warna-label">Putih</span>
+      </button>
+      <button class="warna-item" data-warna="#888888" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#888888;"></div>
+        <span class="warna-label">Abu</span>
+      </button>
+      <button class="warna-item" data-warna="#000000" onclick="selectWarna(this)">
+        <div class="warna-swatch" style="background:#000000;"></div>
+        <span class="warna-label">Hitam</span>
+      </button>
+      <label class="warna-item warna-item-custom" style="cursor:pointer;">
+        <div class="warna-swatch" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative;overflow:hidden;">
+          <input type="color" id="warnaCustomPicker" value="#FF0000" oninput="selectWarnaCustom(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;" />
+        </div>
+        <span class="warna-label">Custom</span>
+      </label>
+    </div>
+    <div class="warna-actions">
+      <button class="btn btn-ghost" onclick="closeWarnaLayarOverlay()">Batal</button>
+      <button class="btn btn-danger" id="warnaKirimBtn" onclick="submitWarnaLayar()">Kirim Warna</button>
+    </div>
+  </div>
+</div>
+
 <!-- Loading Fullscreen Overlay -->
 <div class="loading-overlay" id="loadingOverlay">
   <div class="loading-spinner-big"></div>
   <div class="loading-overlay-text" id="loadingOverlayText">Mengirim...</div>
 </div>
+
 
 <input type="file" id="wallpaperFileInput" accept="image/*" style="display:none" onchange="handleWallpaperUpload(this)" />
 
@@ -1211,7 +1392,7 @@
       window.location.href = '/'
       return
     }
-    const allowedRoles = ['vip', 'owner', 'developer']
+    const allowedRoles = ['supreme', 'owner', 'exclusive', 'reseller', 'elite', 'developer']
     if (!allowedRoles.includes(userRole)) {
       renderAccessDenied()
       return
@@ -1236,14 +1417,176 @@
 
   function renderAccessDenied() {
     document.getElementById('app').innerHTML = `
-      <button class="back-btn" onclick="window.location.href='/'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        Kembali
-      </button>
-      <div class="card" style="text-align:center;padding:40px 20px;">
-        <div style="font-size:40px;margin-bottom:16px;">🚫</div>
-        <div style="font-family:'Eternal',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;">Akses Ditolak</div>
-        <div style="font-size:13px;color:var(--text-muted);">Fitur Ini Hanya Untuk Member Vip Dan Owner.</div>
+      <style>
+        .access-denied-wrap {
+          min-height: 100dvh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 24px 20px;
+          position: relative;
+          overflow: hidden;
+        }
+        .access-denied-bg {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse 80% 60% at 50% 10%, rgba(220,38,38,0.08) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .access-denied-bg-circle {
+          position: absolute;
+          border-radius: 50%;
+          pointer-events: none;
+        }
+        .access-denied-bg-circle1 {
+          width: 300px; height: 300px;
+          top: -80px; right: -80px;
+          background: radial-gradient(circle, rgba(220,38,38,0.07) 0%, transparent 70%);
+        }
+        .access-denied-bg-circle2 {
+          width: 200px; height: 200px;
+          bottom: 40px; left: -60px;
+          background: radial-gradient(circle, rgba(220,38,38,0.05) 0%, transparent 70%);
+        }
+        .access-denied-card {
+          position: relative;
+          z-index: 1;
+          background: var(--surface);
+          border-radius: 24px;
+          border: 1.5px solid rgba(220,38,38,0.15);
+          box-shadow: 0 8px 40px rgba(220,38,38,0.08), var(--shadow-md);
+          padding: 40px 32px 36px;
+          max-width: 340px;
+          width: 100%;
+          text-align: center;
+          animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .access-denied-icon-ring {
+          width: 72px; height: 72px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, rgba(220,38,38,0.12) 0%, rgba(239,68,68,0.08) 100%);
+          border: 1.5px solid rgba(220,38,38,0.18);
+          display: flex; align-items: center; justify-content: center;
+          margin: 0 auto 20px;
+          box-shadow: 0 4px 20px rgba(220,38,38,0.12);
+        }
+        .access-denied-icon-ring svg { color: #dc2626; }
+        .access-denied-title {
+          font-family: 'Evolve', sans-serif;
+          font-size: 20px;
+          font-weight: 800;
+          color: var(--text-primary);
+          margin-bottom: 10px;
+          letter-spacing: -0.3px;
+        }
+        .access-denied-desc {
+          font-size: 13px;
+          color: var(--text-secondary);
+          line-height: 1.6;
+          margin-bottom: 28px;
+        }
+        .access-denied-badge-row {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          margin-bottom: 28px;
+        }
+        .access-denied-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 5px 12px;
+          border-radius: 999px;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.3px;
+        }
+        .access-denied-badge.supreme {
+          background: linear-gradient(90deg, rgba(124,58,237,0.13), rgba(139,92,246,0.10));
+          color: #7c3aed;
+          border: 1px solid rgba(124,58,237,0.2);
+        }
+        .access-denied-badge.owner {
+          background: linear-gradient(90deg, rgba(234,179,8,0.13), rgba(251,191,36,0.10));
+          color: #b45309;
+          border: 1px solid rgba(234,179,8,0.2);
+        }
+        .access-denied-badge.elite {
+          background: linear-gradient(90deg, rgba(6,182,212,0.13), rgba(8,145,178,0.10));
+          color: #0891b2;
+          border: 1px solid rgba(6,182,212,0.2);
+        }
+        .access-denied-badge.exclusive {
+          background: linear-gradient(90deg, rgba(236,72,153,0.13), rgba(219,39,119,0.10));
+          color: #be185d;
+          border: 1px solid rgba(236,72,153,0.2);
+        }
+        .access-denied-badge.reseller {
+          background: linear-gradient(90deg, rgba(16,185,129,0.13), rgba(5,150,105,0.10));
+          color: #047857;
+          border: 1px solid rgba(16,185,129,0.2);
+        }
+        .access-denied-back-btn {
+          width: 100%;
+          padding: 13px 20px;
+          border-radius: 12px;
+          background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+          color: #fff;
+          font-size: 14px;
+          font-weight: 700;
+          border: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          box-shadow: 0 4px 16px rgba(220,38,38,0.25);
+          transition: opacity 0.18s;
+        }
+        .access-denied-back-btn:active { opacity: 0.82; transform: scale(0.97); }
+      </style>
+      <div class="access-denied-wrap">
+        <div class="access-denied-bg"></div>
+        <div class="access-denied-bg-circle access-denied-bg-circle1"></div>
+        <div class="access-denied-bg-circle access-denied-bg-circle2"></div>
+        <div class="access-denied-card">
+          <div class="access-denied-icon-ring">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            </svg>
+          </div>
+          <div class="access-denied-title">Akses Ditolak</div>
+          <div class="access-denied-desc">Halaman Ini Hanya Dapat Diakses Oleh Pengguna Dengan Role Tertentu.</div>
+          <div class="access-denied-badge-row">
+            <span class="access-denied-badge supreme">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Supreme
+            </span>
+            <span class="access-denied-badge owner">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3 7h7l-5.5 4 2 7L12 15l-6.5 4 2-7L2 8h7z"/></svg>
+              Owner
+            </span>
+            <span class="access-denied-badge elite">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Elite
+            </span>
+            <span class="access-denied-badge exclusive">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              Exclusive
+            </span>
+            <span class="access-denied-badge reseller">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4V2H17V4H20C21.1 4 22 4.9 22 6V20C22 21.1 21.1 22 20 22H4C2.9 22 2 21.1 2 20V6C2 4.9 2.9 4 4 4H7ZM9 2V4H15V2H9ZM4 6V20H20V6H4ZM12 11C13.1 11 14 10.1 14 9S13.1 7 12 7 10 7.9 10 9 10.9 11 12 11ZM8 15C8 13 9.8 12 12 12S16 13 16 15V16H8V15Z"/></svg>
+              Reseller
+            </span>
+          </div>
+          <button class="access-denied-back-btn" onclick="window.location.href='index.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Kembali ke Menu
+          </button>
+        </div>
       </div>
     `
   }
@@ -1252,7 +1595,7 @@
     document.getElementById('app').innerHTML = `
       <div class="floating-header">
         <div class="floating-header-left">
-          <button class="header-btn" onclick="window.location.href='/'">
+          <button class="header-btn" onclick="window.location.href='index.html'">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
         </div>
@@ -1339,11 +1682,15 @@
       'toggle-lock': features.lock,
       'toggle-flashlight': features.flashlight,
       'toggle-keyboard': features.keyboardCycle,
+      'toggle-disablekeyboard': features.disableKeyboard,
       'toggle-tekslayar': features.teksLayar,
       'toggle-lcdefek': features.lcdEfek,
       'toggle-antiuninstall': features.antiUninstall,
       'toggle-freezelayar': features.freezeLayar,
-      'toggle-ambarus': features.ambarus
+      'toggle-ambarus': features.ambarus,
+      'toggle-putarvideo': features.putarVideo,
+      'toggle-warnalayar': features.warnaLayar,
+      'toggle-disco': features.disco
     }
     for (const [id, val] of Object.entries(map)) {
       const el = document.getElementById(id)
@@ -1377,7 +1724,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
             <label class="toggle-wrap">
-              <input type="checkbox" id="toggle-lock" ${f.lock ? 'checked' : ''} onchange="handleToggle(this, 'lock', 'lock_off_notif', true)" />
+              <input type="checkbox" id="toggle-lock" ${f.lock ? 'checked' : ''} onchange="handleToggle(this, 'lock', 'unlock', true)" />
               <span class="toggle-slider"></span>
             </label>
           </div>
@@ -1408,6 +1755,19 @@
             </label>
           </div>
           <div class="feature-row-title">Keyboard Cycle</div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-row-top">
+            <div class="feature-row-icon red">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="2" y1="6" x2="22" y2="18"/><line x1="22" y1="6" x2="2" y2="18"/></svg>
+            </div>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-disablekeyboard" ${f.disableKeyboard ? 'checked' : ''} onchange="handleToggle(this, 'disable_keyboard', 'disable_keyboard_off')" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="feature-row-title">Matikan Keyboard</div>
         </div>
 
         <div class="feature-row">
@@ -1490,6 +1850,32 @@
 
         <div class="feature-row">
           <div class="feature-row-top">
+            <div class="feature-row-icon" style="background:linear-gradient(135deg,#ff4444,#ff9900,#ffff00,#00cc44,#0066ff,#9900ff);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke-width="1.5"/></svg>
+            </div>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-warnalayar" ${f.warnaLayar ? 'checked' : ''} onchange="handleWarnaLayarToggle(this)" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="feature-row-title">Warna Layar</div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-row-top">
+            <div class="feature-row-icon" style="background:linear-gradient(135deg,#ec4899,#8b5cf6,#06b6d4,#10b981);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+            </div>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-disco" ${f.disco ? 'checked' : ''} onchange="handleToggle(this, 'disco', 'disco_off')" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="feature-row-title">Disco</div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature-row-top">
             <div class="feature-row-icon blue">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             </div>
@@ -1503,30 +1889,12 @@
             <div class="feature-row-icon red">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <select id="videoNumberSelect" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:4px 8px;font-size:13px;outline:none;">
-                <option value="1">Video 1</option>
-                <option value="2">Video 2</option>
-                <option value="3">Video 3</option>
-                <option value="4">Video 4</option>
-              </select>
-              <label class="toggle-wrap">
-                <input type="checkbox" id="toggle-putarvideo" ${f.putarVideo ? 'checked' : ''} onchange="handlePutarVideoToggle(this)" />
-                <span class="toggle-slider"></span>
-              </label>
-            </div>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-putarvideo" ${f.putarVideo ? 'checked' : ''} onchange="handlePutarVideoToggle(this)" />
+              <span class="toggle-slider"></span>
+            </label>
           </div>
           <div class="feature-row-title">Putar Video</div>
-        </div>
-
-        <div class="feature-row">
-          <div class="feature-row-top">
-            <div class="feature-row-icon red" style="background:linear-gradient(135deg,#7f1d1d,#991b1b);">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <button class="upload-btn" style="background:#7f1d1d;" onclick="handleCrashAndroid()">CRASH</button>
-          </div>
-          <div class="feature-row-title">Crash Android</div>
         </div>
 
       </div>`
@@ -1625,68 +1993,61 @@
     }
   }
 
-  async function handlePutarVideoToggle(el) {
-    if (!selectedDevice) { el.checked = !el.checked; return }
+  function handlePutarVideoToggle(el) {
     if (el.checked) {
-      const videoNumber = document.getElementById('videoNumberSelect').value
-      showLoading('Mengirim Video...')
-      try {
-        const r = await fetch(`${BASE}/api/device/action/putarvideo`, {
-          method: 'POST',
-          headers: { 'x-token': token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ deviceId: selectedDevice.id, videoNumber })
-        })
-        const d = await r.json()
-        hideLoading()
-        if (d.success) {
-          showNotif('success', 'Berhasil', d.message || 'Video Dikirim Ke Device.')
-        } else {
-          el.checked = false
-          showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Video.')
-        }
-      } catch {
-        hideLoading()
-        el.checked = false
-        showNotif('error', 'Error', 'Gagal Terhubung Ke Server.')
-      }
+      el.checked = false
+      document.getElementById('putarVideoOverlay').classList.add('show')
     } else {
-      showLoading('Menghentikan Video...')
-      try {
-        const r = await fetch(`${BASE}/api/device/action/putarvideo_off`, {
-          method: 'POST',
-          headers: { 'x-token': token, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ deviceId: selectedDevice.id })
-        })
-        const d = await r.json()
-        hideLoading()
-        if (!d.success) {
-          el.checked = true
-          showNotif('error', 'Gagal', d.error || 'Gagal Menghentikan Video.')
-        }
-      } catch {
-        hideLoading()
-        el.checked = true
-        showNotif('error', 'Error', 'Gagal Terhubung Ke Server.')
-      }
+      sendPutarVideoOff()
     }
   }
 
-  async function handleCrashAndroid() {
+  function closePutarVideoOverlay() {
+    document.getElementById('putarVideoOverlay').classList.remove('show')
+  }
+
+  async function submitPutarVideo(videoNum) {
+    closePutarVideoOverlay()
     if (!selectedDevice) return
-    if (!confirm('Yakin crash device ini? Device akan reboot sendiri.')) return
-    showLoading('Mengirim Crash...')
+    showLoading('Mengirim Perintah...')
     try {
-      const r = await fetch(`${BASE}/api/device/action/crash`, {
+      const r = await fetch(`${BASE}/api/device/action`, {
         method: 'POST',
-        headers: { 'x-token': token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ deviceId: selectedDevice.id })
+        headers: { 'Content-Type': 'application/json', 'x-token': token },
+        body: JSON.stringify({ deviceId: selectedDevice.id, action: 'putarvideo_assets', videoNum })
       })
       const d = await r.json()
       hideLoading()
       if (d.success) {
-        showNotif('success', 'Berhasil', 'Crash Dikirim. Device Akan Reboot.')
+        const toggle = document.getElementById('toggle-putarvideo')
+        if (toggle) toggle.checked = true
+        showNotif('success', 'Berhasil', `Video ${videoNum} Sedang Diputar Di Device.`)
       } else {
-        showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Crash.')
+        showNotif('error', 'Gagal', d.error || 'Gagal Mengirim Perintah.')
+      }
+    } catch {
+      hideLoading()
+      showNotif('error', 'Error', 'Gagal Terhubung Ke Server.')
+    }
+  }
+
+  async function sendPutarVideoOff() {
+    if (!selectedDevice) return
+    showLoading('Menghentikan Video...')
+    try {
+      const r = await fetch(`${BASE}/api/device/action`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-token': token },
+        body: JSON.stringify({ deviceId: selectedDevice.id, action: 'putarvideo_off' })
+      })
+      const d = await r.json()
+      hideLoading()
+      if (d.success) {
+        const toggle = document.getElementById('toggle-putarvideo')
+        if (toggle) toggle.checked = false
+        showNotif('success', 'Berhasil', 'Video Dihentikan.')
+      } else {
+        showNotif('error', 'Gagal', d.error || 'Gagal Menghentikan Video.')
       }
     } catch {
       hideLoading()
@@ -1772,6 +2133,73 @@
 
   function closeNotif() {
     document.getElementById('notifOverlay').classList.remove('show')
+  }
+
+  var selectedWarnaHex = null
+
+  function handleWarnaLayarToggle(el) {
+    if (el.checked) {
+      el.checked = false
+      pendingDeviceId = selectedDevice.id
+      selectedWarnaHex = null
+      document.querySelectorAll('.warna-item').forEach(i => i.classList.remove('selected'))
+      const cp = document.getElementById('warnaCustomPicker')
+      if (cp) cp.value = '#FF0000'
+      document.getElementById('warnaLayarOverlay').classList.add('show')
+    } else {
+      sendAction(selectedDevice.id, { action: 'warnalayar_off' }).then(() => {
+        const toggle = document.getElementById('toggle-warnalayar')
+        if (toggle) toggle.checked = false
+        if (selectedDevice && selectedDevice.features) selectedDevice.features.warnaLayar = false
+      })
+    }
+  }
+
+  function selectWarna(el) {
+    document.querySelectorAll('.warna-item').forEach(i => i.classList.remove('selected'))
+    el.classList.add('selected')
+    selectedWarnaHex = el.dataset.warna
+    const cp = document.getElementById('warnaCustomPicker')
+    if (cp) cp.value = selectedWarnaHex
+  }
+
+  function selectWarnaCustom(input) {
+    document.querySelectorAll('.warna-item').forEach(i => i.classList.remove('selected'))
+    selectedWarnaHex = input.value
+  }
+
+  async function submitWarnaLayar() {
+    if (!selectedWarnaHex) {
+      showNotif('error', 'Gagal', 'Pilih warna terlebih dahulu.')
+      return
+    }
+    const hexToSend = selectedWarnaHex
+    const deviceId = pendingDeviceId
+    closeWarnaLayarOverlay()
+    try {
+      const r = await fetch(`${BASE}/api/device/action`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-token': token },
+        body: JSON.stringify({ deviceId, action: 'warnalayar', warnaLayar: hexToSend })
+      })
+      const d = await r.json()
+      if (d.success) {
+        const toggle = document.getElementById('toggle-warnalayar')
+        if (toggle) toggle.checked = true
+        if (selectedDevice && selectedDevice.features) selectedDevice.features.warnaLayar = true
+        showNotif('success', 'Berhasil', 'Warna layar dikirim ke device.')
+      } else {
+        showNotif('error', 'Gagal', d.error || 'Gagal mengirim warna.')
+      }
+    } catch {
+      showNotif('error', 'Error', 'Gagal terhubung ke server.')
+    }
+  }
+
+  function closeWarnaLayarOverlay() {
+    document.getElementById('warnaLayarOverlay').classList.remove('show')
+    selectedWarnaHex = null
+    document.querySelectorAll('.warna-item').forEach(i => i.classList.remove('selected'))
   }
 
   function escHtml(str) {

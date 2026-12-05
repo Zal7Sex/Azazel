@@ -13,13 +13,6 @@
       font-style: normal;
     }
 
-    @font-face {
-      font-family: 'Eternal';
-      src: url('Eternal.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-
     :root {
       --white: #ffffff;
       --bg: #f5f6fa;
@@ -42,6 +35,16 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    button, a { -webkit-tap-highlight-color: transparent; outline: none; }
+    button { cursor: pointer; }
+
+    @keyframes btnPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.93); }
+      70% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .btn-click { animation: btnPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
 
     body {
       font-family: 'Evolve', sans-serif;
@@ -63,7 +66,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 13px;
       color: var(--text-secondary);
       background: none;
@@ -97,7 +100,7 @@
     }
 
     .page-header-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 20px;
       font-weight: 700;
       color: var(--text-primary);
@@ -123,7 +126,7 @@
       align-items: center;
       gap: 8px;
       padding: 14px 18px 10px;
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 14px;
       font-weight: 700;
       color: var(--text-primary);
@@ -165,7 +168,7 @@
     }
 
     .card-title {
-      font-family: 'Eternal', sans-serif;
+      font-family: 'Evolve', sans-serif;
       font-size: 15px;
       font-weight: 700;
       color: var(--text-primary);
@@ -379,10 +382,26 @@
 
   </div>
 
+  <script src="cauth.js"></script>
   <script>
+    window.addEventListener('DOMContentLoaded', async function () {
+      var result = await CAuth.checkAuth();
+      if (!result) return;
+    });
+
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('button');
+      if (btn) {
+        btn.classList.remove('btn-click');
+        void btn.offsetWidth;
+        btn.classList.add('btn-click');
+        btn.addEventListener('animationend', function () { btn.classList.remove('btn-click'); }, { once: true });
+      }
+    });
+
     const vid = document.getElementById('tutorialVideo');
     const errDiv = document.getElementById('videoError');
-    vid.addEventListener('error', function() {
+    vid.addEventListener('error', function () {
       vid.style.display = 'none';
       errDiv.style.display = 'block';
     });

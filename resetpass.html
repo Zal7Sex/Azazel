@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Reset Password — Azazel Crasher</title>
+  <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
+  <style>
+    @font-face {
+      font-family: 'Evolve';
+      src: url('Evolve.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --white: #ffffff;
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --border: #e8eaf0;
+      --text-primary: #1a1d2e;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --radius-full: 999px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    button, a, input {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    button {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.94); opacity: 0.85; }
+
+    body {
+      font-family: 'Evolve', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.90); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .login-welcome-img-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .login-welcome-img {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .login-card-wrap {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .login-card-body {
+      background: transparent;
+      padding: 28px 24px 30px;
+    }
+
+    .login-card-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    .login-card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    input {
+      font-family: 'Evolve', sans-serif;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    input::placeholder { color: var(--text-muted); }
+
+    input:focus {
+      border-color: rgba(180,185,200,0.90);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        0 0 0 3px rgba(200,205,215,0.35),
+        0 2px 8px rgba(140,145,165,0.20);
+      background: linear-gradient(145deg, rgba(255,255,255,0.98) 0%, rgba(230,232,240,0.80) 100%);
+    }
+
+    .btn {
+      font-family: 'Evolve', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.90) 0%,
+        rgba(210,215,225,0.75) 25%,
+        rgba(185,190,205,0.85) 50%,
+        rgba(220,225,235,0.70) 75%,
+        rgba(255,255,255,0.88) 100%
+      );
+      color: #3a3d4a;
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,0.80),
+        inset 0 -1px 0 rgba(140,145,160,0.25),
+        0 4px 16px rgba(140,145,165,0.35),
+        0 1px 4px rgba(100,105,120,0.20);
+      backdrop-filter: blur(12px) saturate(1.6);
+      -webkit-backdrop-filter: blur(12px) saturate(1.6);
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+      transition: opacity 0.15s, transform 0.12s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Evolve', sans-serif;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 20px;
+      transition: color 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-back:hover { color: var(--accent); }
+
+    .step { display: none; }
+    .step.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .google-btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .google-signin-custom {
+      font-family: 'Evolve', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: #3a3d4a;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s, transform 0.12s;
+    }
+
+    .google-signin-custom:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .google-signin-custom img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.12);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+
+    .notif-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 28px 24px 24px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      animation: popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .notif-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .notif-icon-wrap.success { background: var(--success); }
+    .notif-icon-wrap.error   { background: var(--danger); }
+    .notif-icon-wrap.info    { background: var(--accent); }
+
+    .notif-title {
+      font-family: 'Evolve', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .notif-message {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .notif-btn {
+      font-family: 'Evolve', sans-serif;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--white);
+      transition: opacity 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .notif-btn:hover { opacity: 0.88; }
+    .notif-btn.success { background: var(--success); }
+    .notif-btn.error   { background: var(--danger); }
+    .notif-btn.info    { background: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="overlay" class="overlay">
+    <div class="notif-card">
+      <div class="notif-icon-wrap" id="notifIconWrap">
+        <span id="notifIcon"></span>
+      </div>
+      <div class="notif-title" id="notifTitle"></div>
+      <div class="notif-message" id="notifMessage"></div>
+      <button class="notif-btn" id="notifBtn" onclick="closeNotif()"></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="login-welcome-img-wrap">
+      <img src="welcome.png" alt="Welcome" class="login-welcome-img" />
+    </div>
+
+    <div class="login-card-wrap">
+      <div class="login-card-body">
+
+        <div class="step active" id="stepGoogle">
+          <a href="index.html" class="btn-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Kembali
+          </a>
+          <div class="login-card-heading">Reset Password</div>
+          <div class="login-card-sub">Login Dengan Akun Google Yang Terdaftar Di Azazel</div>
+
+          <div class="google-btn-wrap">
+            <button class="google-signin-custom" onclick="triggerGoogleLogin()">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+              Continue With Google
+            </button>
+          </div>
+        </div>
+
+        <div class="step" id="stepReset">
+          <button class="btn-back" onclick="backToGoogle()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Kembali
+          </button>
+          <div class="login-card-heading">Password Baru</div>
+          <div class="login-card-sub" id="resetSubText">Buat Password Baru Untuk Akun Kamu</div>
+
+          <div class="field">
+            <label>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Password Baru
+            </label>
+            <input type="password" id="newPasswordInput" placeholder="Masukkan Password Baru..." maxlength="10">
+          </div>
+
+          <div class="field">
+            <label>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Konfirmasi Password
+            </label>
+            <input type="password" id="confirmPasswordInput" placeholder="Ulangi Password Baru..." maxlength="10">
+          </div>
+
+          <button class="btn btn-primary" onclick="resetPassword()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Simpan Password Baru
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var API_BASE = '';
+    var GOOGLE_CLIENT_ID = '';
+    var verifiedEmail = '';
+
+    var READY = (async function() {
+      try {
+        const r = await fetch('https://raw.githubusercontent.com/Zal7Sex/Azazel/main/cf.txt');
+        const text = await r.text();
+        API_BASE = text.trim().replace(/\/+$/, '');
+      } catch(e) {
+        API_BASE = '';
+      }
+      try {
+        const r2 = await fetch(API_BASE + '/api/resetpass/client-id');
+        const data = await r2.json();
+        GOOGLE_CLIENT_ID = data.clientId;
+        loadGoogleScript();
+      } catch(e) {}
+    })();
+
+    function loadGoogleScript() {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = function() {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential,
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+      };
+      document.head.appendChild(script);
+    }
+
+    function triggerGoogleLogin() {
+      if (!GOOGLE_CLIENT_ID) {
+        showNotif('error', 'Gagal', 'Gagal Memuat Konfigurasi. Coba Lagi.', 'Mengerti');
+        return;
+      }
+      google.accounts.id.prompt();
+    }
+
+    async function handleGoogleCredential(response) {
+      await READY;
+      try {
+        const r = await fetch(API_BASE + '/api/resetpass/verify-google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credential: response.credential })
+        });
+        const data = await r.json();
+        if (!data.ok) {
+          showNotif('error', 'Gagal', data.error || 'Email Tidak Terdaftar Di Azazel.', 'Mengerti');
+          return;
+        }
+        verifiedEmail = data.email;
+        document.getElementById('resetSubText').textContent = 'Buat Password Baru Untuk ' + verifiedEmail;
+        showStep('stepReset');
+      } catch(e) {
+        showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
+      }
+    }
+
+    function backToGoogle() {
+      verifiedEmail = '';
+      document.getElementById('newPasswordInput').value = '';
+      document.getElementById('confirmPasswordInput').value = '';
+      showStep('stepGoogle');
+    }
+
+    async function resetPassword() {
+      await READY;
+      const newPassword = document.getElementById('newPasswordInput').value;
+      const confirmPassword = document.getElementById('confirmPasswordInput').value;
+
+      if (!newPassword) {
+        showNotif('error', 'Password Kosong', 'Masukkan Password Baru Kamu.', 'Mengerti');
+        return;
+      }
+      if (newPassword.length > 10) {
+        showNotif('error', 'Password Terlalu Panjang', 'Password Maksimal 10 Karakter.', 'Mengerti');
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        showNotif('error', 'Password Tidak Cocok', 'Password Dan Konfirmasi Password Harus Sama.', 'Mengerti');
+        return;
+      }
+
+      try {
+        const r = await fetch(API_BASE + '/api/resetpass/reset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: verifiedEmail, newPassword })
+        });
+        const data = await r.json();
+        if (!data.ok) {
+          showNotif('error', 'Gagal', data.error || 'Gagal Mereset Password.', 'Mengerti');
+          return;
+        }
+        showNotif('success', 'Berhasil!', 'Password Kamu Berhasil Direset. Silakan Login Dengan Password Baru.', 'Login Sekarang', function() {
+          window.location.href = 'index.html';
+        });
+      } catch(e) {
+        showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
+      }
+    }
+
+    function showStep(id) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function showNotif(type, title, message, btnText, onClose) {
+      const overlay = document.getElementById('overlay');
+      const wrap = document.getElementById('notifIconWrap');
+      const icon = document.getElementById('notifIcon');
+      const titleEl = document.getElementById('notifTitle');
+      const msgEl = document.getElementById('notifMessage');
+      const btn = document.getElementById('notifBtn');
+
+      const icons = {
+        success: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        error: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+        info: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+      };
+
+      wrap.className = 'notif-icon-wrap ' + type;
+      icon.innerHTML = icons[type] || icons.info;
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      btn.className = 'notif-btn ' + type;
+      btn.textContent = btnText || 'Mengerti';
+      btn.onclick = function() {
+        closeNotif();
+        if (typeof onClose === 'function') onClose();
+      };
+
+      overlay.classList.add('show');
+    }
+
+    function closeNotif() {
+      document.getElementById('overlay').classList.remove('show');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var newPwd = document.getElementById('newPasswordInput');
+      if (newPwd) newPwd.addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('confirmPasswordInput').focus(); });
+      var confPwd = document.getElementById('confirmPasswordInput');
+      if (confPwd) confPwd.addEventListener('keydown', function(e) { if (e.key === 'Enter') resetPassword(); });
+    });
+
+    document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function(e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function(e) { e.preventDefault(); });
+
+    var lastTouchEnd = 0;
+    document.addEventListener('touchend', function(e) {
+      var now = Date.now();
+      if (now - lastTouchEnd <= 300) { e.preventDefault(); }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    document.addEventListener('touchmove', function(e) {
+      if (e.touches.length > 1) { e.preventDefault(); }
+    }, { passive: false });
+
+    document.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) { e.preventDefault(); }
+    }, { passive: false });
+  </script>
+</body>
+</html>
