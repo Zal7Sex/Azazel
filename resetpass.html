@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Reset Password — Azazel Crasher</title>
+  <title>Reset Password Azazel Crasher</title>
   <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -357,10 +357,6 @@
       <div class="login-card-body">
 
         <div class="step active" id="stepGoogle">
-          <a href="index.html" class="btn-back">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            Kembali
-          </a>
           <div class="login-card-heading">Reset Password</div>
           <div class="login-card-sub">Login Dengan Akun Google Yang Terdaftar Di Azazel</div>
 
@@ -536,9 +532,7 @@
           showNotif('error', 'Gagal', data.error || 'Gagal Mereset Password.', 'Mengerti');
           return;
         }
-        showNotif('success', 'Berhasil!', 'Password Kamu Berhasil Direset. Silakan Login Dengan Password Baru.', 'Login Sekarang', function() {
-          window.location.href = 'index.html';
-        });
+        showNotif('success', 'Berhasil!', 'Password Kamu Berhasil Direset. Silahkan Masuk Ke Aplikasi Azazel Dengan Password Baru.', 'Okey', function() {});
       } catch(e) {
         showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
       }

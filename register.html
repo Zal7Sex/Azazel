@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Register — Azazel Crasher</title>
+  <title>Register Azazel</title>
   <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -775,9 +775,7 @@
         document.getElementById('pwdOverlay').classList.remove('show');
         localStorage.setItem('azazel_sesi_token', data.token);
         localStorage.setItem('role', data.role);
-        showNotif('success', 'Berhasil!', 'Akun Kamu Berhasil Dibuat. Selamat Datang Di Azazel!', 'Lanjutkan', function() {
-          window.location.href = 'coffee.html';
-        });
+        showNotif('success', 'Berhasil!', 'Akun Kamu Berhasil Dibuat. Silahkan Login Ke Aplikasi Azazel!', 'Okey', function() {});
       } catch(e) {
         btn.disabled = false;
         btn.style.opacity = '';
