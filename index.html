@@ -1,310 +1,743 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unduh Aplikasi Azazel</title>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<style>
-  :root {
-    --white: #ffffff;
-    --silver-50: #f8f9fb;
-    --silver-100: #eef0f4;
-    --silver-200: #dde1e9;
-    --silver-300: #bec5d1;
-    --silver-400: #9aa4b4;
-    --silver-500: #6b7a90;
-    --chrome-light: rgba(255,255,255,0.72);
-    --chrome-mid: rgba(220,225,235,0.55);
-    --chrome-dark: rgba(160,170,185,0.3);
-    --chrome-border: rgba(255,255,255,0.85);
-    --chrome-stroke: rgba(180,190,205,0.6);
-    --shadow-sm: 0 2px 8px rgba(140,150,170,0.12);
-    --shadow-md: 0 8px 32px rgba(120,130,155,0.18), 0 2px 8px rgba(140,150,170,0.1);
-    --shadow-lg: 0 20px 60px rgba(100,115,145,0.22), 0 4px 16px rgba(140,150,170,0.14);
-    --font: 'Inter', system-ui, -apple-system, sans-serif;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-  body {
-    font-family: var(--font);
-    background: var(--white);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .bg-mesh {
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(210,218,232,0.55) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(230,234,242,0.45) 0%, transparent 55%),
-      radial-gradient(ellipse 50% 70% at 10% 80%, rgba(220,226,238,0.4) 0%, transparent 60%),
-      radial-gradient(ellipse 70% 50% at 90% 85%, rgba(205,214,228,0.4) 0%, transparent 55%),
-      linear-gradient(160deg, #f8f9fb 0%, #ffffff 40%, #f4f6fa 100%);
-    pointer-events: none;
-  }
-
-  .bg-noise {
-    position: fixed;
-    inset: 0;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    pointer-events: none;
-  }
-
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    pointer-events: none;
-    filter: blur(1px);
-  }
-
-  .orb-1 {
-    width: 320px;
-    height: 320px;
-    top: -80px;
-    left: -80px;
-    background: radial-gradient(circle, rgba(200,210,228,0.35) 0%, transparent 70%);
-  }
-
-  .orb-2 {
-    width: 240px;
-    height: 240px;
-    bottom: -60px;
-    right: -60px;
-    background: radial-gradient(circle, rgba(185,198,220,0.3) 0%, transparent 70%);
-  }
-
-  .card {
-    position: relative;
-    width: min(440px, calc(100vw - 32px));
-    padding: 48px 40px 44px;
-    border-radius: 28px;
-    background:
-      linear-gradient(145deg, rgba(255,255,255,0.78) 0%, rgba(236,240,248,0.62) 100%);
-    backdrop-filter: blur(28px) saturate(1.4);
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    border: 1px solid var(--chrome-border);
-    box-shadow:
-      var(--shadow-lg),
-      inset 0 1px 0 rgba(255,255,255,0.9),
-      inset 0 -1px 0 rgba(180,190,210,0.25),
-      inset 1px 0 0 rgba(255,255,255,0.6),
-      inset -1px 0 0 rgba(180,190,210,0.2);
-    text-align: center;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 28px;
-    background: linear-gradient(135deg,
-      rgba(255,255,255,0.5) 0%,
-      transparent 40%,
-      transparent 60%,
-      rgba(200,210,228,0.2) 100%);
-    pointer-events: none;
-  }
-
-  .card::after {
-    content: '';
-    position: absolute;
-    top: 1px;
-    left: 12px;
-    right: 12px;
-    height: 1px;
-    background: linear-gradient(90deg,
-      transparent 0%,
-      rgba(255,255,255,0.95) 30%,
-      rgba(255,255,255,0.95) 70%,
-      transparent 100%);
-    border-radius: 100%;
-    pointer-events: none;
-  }
-
-  .icon-wrap {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 72px;
-    height: 72px;
-    border-radius: 20px;
-    background:
-      linear-gradient(145deg, rgba(255,255,255,0.85) 0%, rgba(220,228,242,0.7) 100%);
-    border: 1px solid rgba(255,255,255,0.9);
-    box-shadow:
-      0 4px 16px rgba(120,135,165,0.18),
-      inset 0 1px 0 rgba(255,255,255,0.95),
-      inset 0 -1px 0 rgba(160,175,200,0.2);
-    margin-bottom: 28px;
-    position: relative;
-  }
-
-  .icon-wrap i {
-    font-size: 32px;
-    color: var(--silver-400);
-  }
-
-  .label-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 14px 5px 10px;
-    border-radius: 100px;
-    background: rgba(220,225,238,0.55);
-    border: 1px solid rgba(200,208,224,0.7);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--silver-500);
-    letter-spacing: 0.01em;
-    margin-bottom: 20px;
-  }
-
-  .label-pill i {
-    font-size: 13px;
-    color: var(--silver-400);
-  }
-
-  h1 {
-    font-size: 22px;
-    font-weight: 600;
-    color: #2c3345;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    margin-bottom: 10px;
-  }
-
-  .sub {
-    font-size: 14px;
-    color: var(--silver-400);
-    font-weight: 400;
-    line-height: 1.6;
-    margin-bottom: 36px;
-  }
-
-  .divider {
-    height: 1px;
-    background: linear-gradient(90deg,
-      transparent,
-      var(--chrome-stroke) 25%,
-      var(--chrome-stroke) 75%,
-      transparent);
-    margin-bottom: 28px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    padding: 15px 24px;
-    border-radius: 16px;
-    text-decoration: none;
-    font-family: var(--font);
-    font-size: 15px;
-    font-weight: 600;
-    color: #2a3148;
-    letter-spacing: -0.01em;
-    background:
-      linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(215,222,238,0.75) 100%);
-    border: 1px solid rgba(255,255,255,0.95);
-    box-shadow:
-      0 6px 20px rgba(110,125,160,0.2),
-      inset 0 1px 0 rgba(255,255,255,1),
-      inset 0 -1px 0 rgba(155,170,200,0.3);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-    cursor: pointer;
-  }
-
-  .btn i {
-    font-size: 20px;
-    color: var(--silver-500);
-  }
-
-  .btn:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 10px 28px rgba(100,115,150,0.26),
-      inset 0 1px 0 rgba(255,255,255,1),
-      inset 0 -1px 0 rgba(155,170,200,0.3);
-  }
-
-  .btn:active {
-    transform: translateY(0);
-    box-shadow:
-      0 3px 10px rgba(110,125,160,0.18),
-      inset 0 1px 0 rgba(255,255,255,0.9),
-      inset 0 -1px 0 rgba(155,170,200,0.25);
-  }
-
-  .footer-note {
-    margin-top: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--silver-300);
-    font-weight: 400;
-  }
-
-  .footer-note i {
-    font-size: 13px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .btn {
-      transition: none;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Register Azazel</title>
+  <link rel="icon" type="image/jpeg" href="https://ganga--link--ghhzdp9sv8hk.code.run/i/gy4cehptxm.jpg">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    @font-face {
+      font-family: 'Evolve';
+      src: url('Evolve.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
     }
-  }
-</style>
+
+    :root {
+      --white: #ffffff;
+      --bg: #ffffff;
+      --surface: #f4f5f8;
+      --blue: #2f8cff;
+      --blue-dark: #1e40af;
+      --blue-soft: #dbeafe;
+      --border: rgba(255,255,255,0.75);
+      --border-dark: rgba(180,185,200,0.45);
+      --text-primary: #1a1d2e;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --accent: #2563eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 40px rgba(30,64,175,0.28), 0 2px 12px rgba(30,64,175,0.18);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    button, a, input {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    button {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.94); opacity: 0.85; }
+
+    body {
+      font-family: 'Evolve', sans-serif;
+      background: #ffffff;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.90); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .banner-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(30,64,175,0.28);
+      background: #e5e7eb;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-wrap {
+      width: 100%;
+      background: #2f8cff;
+      border-radius: 24px;
+      box-shadow: 0 14px 40px rgba(30,64,175,0.35);
+      overflow: hidden;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .card-header {
+      padding: 24px 24px 0;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(30,64,175,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .card-body {
+      padding: 20px 24px 28px;
+    }
+
+    .card-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 22px;
+    }
+
+    .google-btn-holder {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .google-btn-loading {
+      font-family: 'Evolve', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .g-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(180,185,200,0.4);
+      border-top-color: rgba(100,105,130,0.6);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .download-btn {
+      font-family: 'Evolve', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: #ffffff;
+      color: #000000;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 14px rgba(30,64,175,0.28);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .download-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .download-btn svg { width: 16px; height: 16px; color: #000000; }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,22,30,0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+
+    .notif-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(100,105,130,0.25), 0 4px 16px rgba(80,85,110,0.12);
+      padding: 28px 24px 24px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .notif-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .notif-icon-wrap.success { background: var(--success); }
+    .notif-icon-wrap.error   { background: var(--danger); }
+    .notif-icon-wrap.info    { background: var(--accent); }
+
+    .notif-title {
+      font-family: 'Evolve', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .notif-message {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .notif-btn {
+      font-family: 'Evolve', sans-serif;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .notif-btn:hover { opacity: 0.88; }
+    .notif-btn.success { background: var(--success); }
+    .notif-btn.error   { background: var(--danger); }
+    .notif-btn.info    { background: var(--accent); }
+
+    .pwd-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,22,30,0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .pwd-overlay.show { display: flex; animation: fadeIn 0.18s ease; }
+
+    .pwd-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(100,105,130,0.25), 0 4px 16px rgba(80,85,110,0.12);
+      padding: 28px 24px 24px;
+      width: 100%;
+      max-width: 360px;
+      animation: popIn 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .pwd-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .pwd-card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .input-pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-pwd-wrap input {
+      padding-right: 42px;
+    }
+
+    input {
+      font-family: 'Evolve', sans-serif;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(200,205,215,0.55);
+      background: #f4f5f8;
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input::placeholder { color: var(--text-muted); }
+
+    input:focus {
+      border-color: rgba(180,185,200,0.90);
+      box-shadow: 0 0 0 3px rgba(200,205,215,0.35), 0 2px 8px rgba(140,145,165,0.20);
+      background: #ffffff;
+    }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      transition: color 0.15s;
+      touch-action: manipulation;
+    }
+
+    .pwd-toggle:active { transform: none; opacity: 1; }
+    .pwd-toggle:hover { color: var(--text-secondary); }
+
+    .pwd-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      font-family: 'Evolve', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: #2f8cff;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(30,64,175,0.28);
+      transition: opacity 0.15s, transform 0.12s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1.5px solid rgba(180,185,200,0.4);
+      transition: opacity 0.15s;
+    }
+
+    .btn-ghost:hover { opacity: 0.75; }
+
+    .char-counter {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .char-counter.warn { color: #f59e0b; }
+    .char-counter.max  { color: var(--danger); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="bg-mesh"></div>
-<div class="bg-noise"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-
-<div class="card">
-  <div class="icon-wrap">
-    <i class="ph ph-prohibit"></i>
+  <div id="overlay" class="overlay">
+    <div class="notif-card">
+      <div class="notif-icon-wrap" id="notifIconWrap">
+        <span id="notifIcon"></span>
+      </div>
+      <div class="notif-title" id="notifTitle"></div>
+      <div class="notif-message" id="notifMessage"></div>
+      <button class="notif-btn" id="notifBtn"></button>
+    </div>
   </div>
 
-  <div class="label-pill">
-    <i class="ph ph-warning-circle"></i>
-    Akses Dibatasi
+  <div id="pwdOverlay" class="pwd-overlay">
+    <div class="pwd-card">
+      <div class="pwd-card-title">Buat Password</div>
+      <div class="pwd-card-sub" id="pwdCardSub">Buat Password Untuk Akun Kamu</div>
+
+      <div class="field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Password
+        </label>
+        <div class="input-pwd-wrap">
+          <input type="password" id="pwdInput" placeholder="Minimal 1 karakter..." maxlength="10">
+          <button type="button" class="pwd-toggle" onclick="togglePwd('pwdInput', this)" tabindex="-1">
+            <svg class="eye-show" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-hide" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="char-counter" id="charCounter">0 / 10</div>
+        <div class="pwd-hint">Minimal 1, maksimal 10 karakter</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="closePwdOverlay()">Batal</button>
+        <button class="btn btn-primary" onclick="submitRegister()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Daftar
+        </button>
+      </div>
+    </div>
   </div>
 
-  <h1>Azazel Tidak Bisa Menggunakan Website Lagi</h1>
-  <p class="sub">Silahkan Download Aplikasinya Untuk Melanjutkan.</p>
+  <div class="wrap">
+    <div class="banner-wrap">
+      <img src="telegram_banmer.png" alt="Banner">
+    </div>
+    <div class="card-wrap">
+      <div class="card-header">
+        <div class="logo-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#2f8cff">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+              </svg>
+        </div>
+        <div class="card-heading">Buat Akun</div>
+        <div class="card-sub">Daftar Dengan Akun Google Kamu</div>
+      </div>
 
-  <div class="divider"></div>
+      <div class="card-body">
+        <div class="google-btn-holder" id="googleBtnHolder">
+          <div class="google-btn-loading">
+            <div class="g-spinner"></div>
+            Memuat...
+          </div>
+        </div>
 
-  <a class="btn" href="https://www.mediafire.com/file/5db9i3mvblujycs/Azazel-X-20261207-164051.apk/file" target="_blank" rel="noopener">
-    <i class="ph ph-android-logo"></i>
-    Download Aplikasi
-  </a>
+        <a class="download-btn" href="https://www.mediafire.com/file/ayqv59mtz974tpg/Azazel-X-20261212-123726.apk/file" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Aplikasi
+        </a>
+      </div>
+    </div>
+  </div>
 
-  <p class="footer-note">
-    <i class="ph ph-lock-simple"></i>
-    File APK · Azazel-X
-  </p>
-</div>
+  <script>
+    var API_BASE = '';
+    var GOOGLE_CLIENT_ID = '';
+    var googleReady = false;
+    var pendingEmail = '';
+    var pendingName = '';
 
+    var READY = (async function() {
+      try {
+        const r = await fetch('https://raw.githubusercontent.com/Zal7Sex/Azazel/main/cf.txt');
+        const text = await r.text();
+        API_BASE = text.trim().replace(/\/+$/, '');
+      } catch(e) {
+        API_BASE = '';
+      }
+      try {
+        const r2 = await fetch(API_BASE + '/api/register/client-id');
+        const data = await r2.json();
+        GOOGLE_CLIENT_ID = data.clientId;
+        initGoogleButton();
+      } catch(e) {
+        showNotif('error', 'Gagal', 'Gagal Memuat Konfigurasi. Muat Ulang Halaman.', 'Mengerti');
+      }
+    })();
+
+    function initGoogleButton() {
+      if (!GOOGLE_CLIENT_ID) return;
+      var tryInit = function() {
+        if (!window.google || !window.google.accounts) {
+          setTimeout(tryInit, 100);
+          return;
+        }
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential,
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+        var holder = document.getElementById('googleBtnHolder');
+        holder.innerHTML = '';
+        google.accounts.id.renderButton(holder, {
+          theme: 'outline',
+          size: 'large',
+          type: 'standard',
+          text: 'continue_with',
+          shape: 'rectangular',
+          width: holder.offsetWidth || 320
+        });
+        googleReady = true;
+      };
+      tryInit();
+    }
+
+    function setGoogleLoading(loading) {
+      var holder = document.getElementById('googleBtnHolder');
+      if (loading) {
+        holder.innerHTML = '<div class="google-btn-loading"><div class="g-spinner"></div>Memverifikasi...</div>';
+      } else if (googleReady && GOOGLE_CLIENT_ID) {
+        holder.innerHTML = '';
+        google.accounts.id.renderButton(holder, {
+          theme: 'outline',
+          size: 'large',
+          type: 'standard',
+          text: 'continue_with',
+          shape: 'rectangular',
+          width: holder.offsetWidth || 320
+        });
+      }
+    }
+
+    async function handleGoogleCredential(response) {
+      await READY;
+      setGoogleLoading(true);
+      try {
+        const r = await fetch(API_BASE + '/api/register/verify-google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credential: response.credential })
+        });
+        const data = await r.json();
+        if (!data.ok) {
+          setGoogleLoading(false);
+          showNotif('error', 'Gagal', data.error || 'Gagal Memverifikasi Akun Google.', 'Mengerti');
+          return;
+        }
+        pendingEmail = data.email;
+        pendingName = data.name || data.email;
+        setGoogleLoading(false);
+        document.getElementById('pwdCardSub').textContent = 'Buat Password Untuk ' + pendingEmail;
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('charCounter').textContent = '0 / 10';
+        document.getElementById('charCounter').className = 'char-counter';
+        document.getElementById('pwdOverlay').classList.add('show');
+        setTimeout(function() { document.getElementById('pwdInput').focus(); }, 150);
+      } catch(e) {
+        setGoogleLoading(false);
+        showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
+      }
+    }
+
+    function closePwdOverlay() {
+      document.getElementById('pwdOverlay').classList.remove('show');
+      pendingEmail = '';
+      pendingName = '';
+    }
+
+    async function submitRegister() {
+      await READY;
+      var password = document.getElementById('pwdInput').value;
+      if (!password || password.length < 1) {
+        showNotif('error', 'Password Kosong', 'Masukkan Password Minimal 1 Karakter.', 'Mengerti');
+        return;
+      }
+      if (password.length > 10) {
+        showNotif('error', 'Password Terlalu Panjang', 'Password Maksimal 10 Karakter.', 'Mengerti');
+        return;
+      }
+      var btn = document.querySelector('#pwdOverlay .btn-primary');
+      btn.disabled = true;
+      btn.style.opacity = '0.6';
+      try {
+        const r = await fetch(API_BASE + '/api/register/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: pendingEmail, password: password })
+        });
+        const data = await r.json();
+        btn.disabled = false;
+        btn.style.opacity = '';
+        if (!data.ok) {
+          document.getElementById('pwdOverlay').classList.remove('show');
+          showNotif('error', 'Gagal', data.error || 'Gagal Membuat Akun.', 'Mengerti');
+          return;
+        }
+        document.getElementById('pwdOverlay').classList.remove('show');
+        localStorage.setItem('azazel_sesi_token', data.token);
+        localStorage.setItem('role', data.role);
+        showNotif('success', 'Berhasil!', 'Akun Kamu Berhasil Dibuat. Silahkan Login Ke Aplikasi Azazel!', 'Okey', function() {});
+      } catch(e) {
+        btn.disabled = false;
+        btn.style.opacity = '';
+        document.getElementById('pwdOverlay').classList.remove('show');
+        showNotif('error', 'Gagal', 'Tidak Dapat Menghubungi Server. Coba Lagi.', 'Mengerti');
+      }
+    }
+
+    function showNotif(type, title, message, btnText, onClose) {
+      var overlay = document.getElementById('overlay');
+      var wrap = document.getElementById('notifIconWrap');
+      var icon = document.getElementById('notifIcon');
+      var titleEl = document.getElementById('notifTitle');
+      var msgEl = document.getElementById('notifMessage');
+      var btn = document.getElementById('notifBtn');
+
+      var icons = {
+        success: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        error: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+        info: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+      };
+
+      wrap.className = 'notif-icon-wrap ' + type;
+      icon.innerHTML = icons[type] || icons.info;
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      btn.className = 'notif-btn ' + type;
+      btn.textContent = btnText || 'Mengerti';
+      btn.onclick = function() {
+        overlay.classList.remove('show');
+        if (typeof onClose === 'function') onClose();
+      };
+
+      overlay.classList.add('show');
+    }
+
+    function togglePwd(inputId, btn) {
+      var input = document.getElementById(inputId);
+      var isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.querySelector('.eye-show').style.display = isHidden ? 'none' : '';
+      btn.querySelector('.eye-hide').style.display = isHidden ? '' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var pwdInput = document.getElementById('pwdInput');
+      pwdInput.addEventListener('input', function() {
+        var len = this.value.length;
+        var counter = document.getElementById('charCounter');
+        counter.textContent = len + ' / 10';
+        counter.className = 'char-counter';
+        if (len >= 10) counter.className = 'char-counter max';
+        else if (len >= 8) counter.className = 'char-counter warn';
+      });
+      pwdInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') submitRegister();
+      });
+    });
+
+    document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+    document.addEventListener('gesturechange', function(e) { e.preventDefault(); });
+    document.addEventListener('gestureend', function(e) { e.preventDefault(); });
+
+    var lastTouchEnd = 0;
+    document.addEventListener('touchend', function(e) {
+      var now = Date.now();
+      if (now - lastTouchEnd <= 300) { e.preventDefault(); }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    document.addEventListener('touchmove', function(e) {
+      if (e.touches.length > 1) { e.preventDefault(); }
+    }, { passive: false });
+
+    document.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) { e.preventDefault(); }
+    }, { passive: false });
+  </script>
 </body>
 </html>
