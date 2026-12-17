@@ -785,7 +785,7 @@
 
     var READY = (async function() {
       try {
-        const r = await fetch('https://raw.githubusercontent.com/Zal7Sex/Azazel/main/cf.txt');
+        const r = await fetch('https://raw.githubusercontent.com/Zal7Sex/Azazel/main/api_new.txt');
         const text = await r.text();
         API_BASE = text.trim().replace(/\/+$/, '');
       } catch(e) {
