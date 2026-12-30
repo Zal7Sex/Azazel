@@ -1,1 +1,1 @@
-http://kaizel.ryuichi.my.id:2001
+http://node.ryuichi.my.id:2001
